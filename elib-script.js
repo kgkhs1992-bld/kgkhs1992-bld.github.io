@@ -281,7 +281,7 @@ document.addEventListener("DOMContentLoaded", function () {
       card.className = "book-card browser-card";
 
       card.innerHTML = `
-        <div class="book-cover ${category.cover}">📘</div>
+      <div class="book-cover ${category.cover}">${book.cover ? `<img src="${book.cover}" alt="${book.title} cover" style="width:100%;height:100%;object-fit:cover;">` : "📚"}</div>
         <div class="book-info">
           <span class="book-category">${categoryName}</span>
           <h3>${book.title}</h3>
