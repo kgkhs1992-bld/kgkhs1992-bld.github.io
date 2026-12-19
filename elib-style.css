@@ -399,4 +399,81 @@ body {
   .section-heading h2 {
     font-size: 20px;
   }
+
+/* DIGITAL LIBRARY THREE-LEVEL BROWSER */
+
+.browser-description {
+  color: #687789;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.browser-breadcrumb {
+  background: #eaf3fb;
+  color: #315c80;
+  padding: 11px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.browser-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.browser-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 20px rgba(25, 59, 92, 0.13);
+  border-color: #3379ad;
+}
+
+.browser-card .book-cover {
+  font-size: 30px;
+}
+
+.browser-card .book-info h3 {
+  font-size: 16px;
+}
+
+.pdf-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 17px;
+  background: #087c9a;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.pdf-link:hover {
+  background: #174b7e;
+}
+
+#backButton {
+  cursor: pointer;
+}
+
+#backButton:hover {
+  background: #eaf3fb;
+}
+
+@media (max-width: 600px) {
+  .browser-description {
+    font-size: 13px;
+  }
+
+  .browser-breadcrumb {
+    font-size: 12px;
+  }
+
+  .browser-card .book-cover {
+    height: 110px;
+    font-size: 25px;
+  }
+}
+
 }
