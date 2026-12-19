@@ -5,54 +5,371 @@ document.addEventListener("DOMContentLoaded", function () {
   const searchButton = document.getElementById("searchButton");
   const clearButton = document.getElementById("clearSearch");
   const categoryButtons = document.querySelectorAll(".category-card");
-  const bookCards = document.querySelectorAll(".book-card");
+
+  const bookGrid = document.getElementById("bookGrid");
+  const browserTitle = document.getElementById("browserTitle");
+  const browserDescription = document.getElementById("browserDescription");
+  const browserBreadcrumb = document.getElementById("browserBreadcrumb");
+  const backButton = document.getElementById("backButton");
   const emptyMessage = document.getElementById("emptyMessage");
 
-  let selectedCategory = "All Books";
+  let currentLevel = "home";
+  let currentCategory = "";
+  let currentSubcategory = "";
+  let currentBook = null;
 
-  function filterBooks() {
+  // Add book titles and PDF links here in the future.
+  // Leave pdf as an empty string when no PDF is available.
 
-    const searchText = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
+  const libraryData = [
+    {
+      name: "Odia Literature",
+      icon: "📚",
+      cover: "odia-cover",
+      subcategories: [
+        "ଗଦ୍ୟ (Prose)",
+        "ପଦ୍ୟ (Poetry)",
+        "ଗଳ୍ପ (Stories)",
+        "ଉପନ୍ୟାସ (Novels)",
+        "ନାଟକ (Drama)",
+        "ପ୍ରବନ୍ଧ (Essays)",
+        "ଜୀବନୀ (Biographies)"
+      ],
+      books: {}
+    },
+    {
+      name: "English Literature",
+      icon: "📖",
+      cover: "english-cover",
+      subcategories: [
+        "Prose",
+        "Poetry",
+        "Stories",
+        "Novels",
+        "Drama",
+        "Essays"
+      ],
+      books: {}
+    },
+    {
+      name: "Mathematics",
+      icon: "➗",
+      cover: "maths-cover",
+      subcategories: [
+        "Arithmetic",
+        "Algebra",
+        "Geometry",
+        "Mensuration",
+        "Statistics"
+      ],
+      books: {}
+    },
+    {
+      name: "Science",
+      icon: "🔬",
+      cover: "science-cover",
+      subcategories: [
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Environment"
+      ],
+      books: {}
+    },
+    {
+      name: "History",
+      icon: "🏛️",
+      cover: "history-cover",
+      subcategories: [
+        "Ancient History",
+        "Medieval History",
+        "Modern History",
+        "Indian History",
+        "World History"
+      ],
+      books: {}
+    },
+    {
+      name: "Geography",
+      icon: "🌍",
+      cover: "geography-cover",
+      subcategories: [
+        "Physical Geography",
+        "Indian Geography",
+        "World Geography",
+        "Human Geography"
+      ],
+      books: {}
+    },
+    {
+      name: "General Knowledge",
+      icon: "💡",
+      cover: "geography-cover",
+      subcategories: [
+        "India",
+        "World",
+        "Current Affairs",
+        "Sports",
+        "Science and Technology"
+      ],
+      books: {}
+    },
+    {
+      name: "Reference Books",
+      icon: "📕",
+      cover: "history-cover",
+      subcategories: [
+        "Dictionaries",
+        "Encyclopedias",
+        "Atlases",
+        "Yearbooks"
+      ],
+      books: {}
+    },
+    {
+      name: "Children's Books",
+      icon: "🧒",
+      cover: "odia-cover",
+      subcategories: [
+        "Stories",
+        "Poems",
+        "Picture Books",
+        "Moral Stories"
+      ],
+      books: {}
+    },
+    {
+      name: "Others & References",
+      icon: "📂",
+      cover: "geography-cover",
+      subcategories: [
+        "Educational Materials",
+        "Manuals",
+        "Reports",
+        "Miscellaneous"
+      ],
+      books: {}
+    }
+  ];
 
-    bookCards.forEach(function (book) {
+  function showHome() {
 
-      const title = book.innerText.toLowerCase();
-      const category = book.dataset.category || "";
+    currentLevel = "home";
+    currentCategory = "";
+    currentSubcategory = "";
+    currentBook = null;
 
-      const matchesSearch = title.includes(searchText);
+    browserTitle.textContent = "Featured Resources";
+    browserDescription.textContent =
+      "Choose a collection to explore its subcategories and books.";
 
-      const matchesCategory =
-        selectedCategory === "All Books" ||
-        category === selectedCategory;
+    browserBreadcrumb.textContent = "Digital Library";
+    backButton.hidden = true;
 
-      if (matchesSearch && matchesCategory) {
-        book.style.display = "";
-        visibleCount++;
-      } else {
-        book.style.display = "none";
-      }
+    bookGrid.innerHTML = "";
+
+    libraryData.forEach(function (category) {
+
+      const card = document.createElement("article");
+      card.className = "book-card browser-card";
+
+      card.innerHTML = `
+        <div class="book-cover ${category.cover}">
+          ${category.icon}
+        </div>
+        <div class="book-info">
+          <span class="book-category">LIBRARY COLLECTION</span>
+          <h3>${category.name}</h3>
+          <p>Explore subcategories and available books.</p>
+        </div>
+      `;
+
+      card.addEventListener("click", function () {
+        showSubcategories(category.name);
+      });
+
+      bookGrid.appendChild(card);
 
     });
 
-    emptyMessage.hidden = visibleCount !== 0;
+    emptyMessage.hidden = true;
   }
 
-  searchButton.addEventListener("click", filterBooks);
+  function showSubcategories(categoryName) {
 
-  searchInput.addEventListener("input", filterBooks);
+    const category = libraryData.find(function (item) {
+      return item.name === categoryName;
+    });
 
-  searchInput.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      filterBooks();
+    if (!category) return;
+
+    currentLevel = "subcategory";
+    currentCategory = categoryName;
+    currentSubcategory = "";
+    currentBook = null;
+
+    browserTitle.textContent = categoryName;
+    browserDescription.textContent =
+      "Choose a subcategory to see the available books.";
+
+    browserBreadcrumb.textContent =
+      "Digital Library  ›  " + categoryName;
+
+    backButton.hidden = false;
+    bookGrid.innerHTML = "";
+
+    category.subcategories.forEach(function (subcategory) {
+
+      const card = document.createElement("article");
+      card.className = "book-card browser-card";
+
+      card.innerHTML = `
+        <div class="book-cover ${category.cover}">
+          ${category.icon}
+        </div>
+        <div class="book-info">
+          <span class="book-category">${categoryName}</span>
+          <h3>${subcategory}</h3>
+          <p>Tap to explore books in this section.</p>
+        </div>
+      `;
+
+      card.addEventListener("click", function () {
+        showBooks(categoryName, subcategory);
+      });
+
+      bookGrid.appendChild(card);
+
+    });
+
+    emptyMessage.hidden = true;
+  }
+
+  function showBooks(categoryName, subcategory) {
+
+    const category = libraryData.find(function (item) {
+      return item.name === categoryName;
+    });
+
+    currentLevel = "books";
+    currentCategory = categoryName;
+    currentSubcategory = subcategory;
+
+    browserTitle.textContent = subcategory;
+    browserDescription.textContent =
+      "Available book titles will appear here.";
+
+    browserBreadcrumb.textContent =
+      "Digital Library  ›  " + categoryName + "  ›  " + subcategory;
+
+    backButton.hidden = false;
+    bookGrid.innerHTML = "";
+
+    const books = category.books[subcategory] || [];
+
+    books.forEach(function (book) {
+
+      const card = document.createElement("article");
+      card.className = "book-card browser-card";
+
+      card.innerHTML = `
+        <div class="book-cover ${category.cover}">📘</div>
+        <div class="book-info">
+          <span class="book-category">${categoryName}</span>
+          <h3>${book.title}</h3>
+          <p>Tap to check PDF availability.</p>
+        </div>
+      `;
+
+      card.addEventListener("click", function () {
+        showBookDetails(book);
+      });
+
+      bookGrid.appendChild(card);
+
+    });
+
+    emptyMessage.textContent = books.length === 0
+      ? "No books have been added to this section yet. Please visit again later."
+      : "";
+
+    emptyMessage.hidden = books.length !== 0;
+  }
+
+  function showBookDetails(book) {
+
+    currentLevel = "detail";
+    currentBook = book;
+
+    browserTitle.textContent = book.title;
+    browserDescription.textContent =
+      "Book information and PDF availability.";
+
+    browserBreadcrumb.textContent =
+      "Digital Library  ›  " + currentCategory +
+      "  ›  " + currentSubcategory + "  ›  " + book.title;
+
+    backButton.hidden = false;
+    bookGrid.innerHTML = "";
+
+    const card = document.createElement("article");
+    card.className = "book-card browser-card";
+
+    const info = document.createElement("div");
+    info.className = "book-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = book.title;
+
+    const status = document.createElement("p");
+
+    if (book.pdf) {
+
+      status.textContent = "PDF is available.";
+
+      const link = document.createElement("a");
+      link.href = book.pdf;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "pdf-link";
+      link.textContent = "Open / Download PDF";
+
+      info.appendChild(heading);
+      info.appendChild(status);
+      info.appendChild(link);
+
+    } else {
+
+      status.textContent = "PDF not available yet. Please visit again later.";
+
+      info.appendChild(heading);
+      info.appendChild(status);
+
     }
-  });
+
+    card.appendChild(info);
+    bookGrid.appendChild(card);
+
+    emptyMessage.hidden = true;
+  }
+
+  function goBack() {
+
+    if (currentLevel === "detail") {
+      showBooks(currentCategory, currentSubcategory);
+    } else if (currentLevel === "books") {
+      showSubcategories(currentCategory);
+    } else {
+      showHome();
+    }
+
+  }
 
   categoryButtons.forEach(function (button) {
 
     button.addEventListener("click", function () {
 
-      selectedCategory = button.dataset.category;
+      const selected = button.dataset.category;
 
       categoryButtons.forEach(function (item) {
         item.classList.remove("active");
@@ -60,25 +377,147 @@ document.addEventListener("DOMContentLoaded", function () {
 
       button.classList.add("active");
 
-      filterBooks();
+      if (selected === "All Books") {
+        showHome();
+      } else {
+        const category = libraryData.find(function (item) {
+          return item.name === selected ||
+            (selected === "Others" &&
+             item.name === "Others & References");
+        });
+
+        if (category) {
+          showSubcategories(category.name);
+        }
+      }
 
     });
 
   });
 
+  backButton.addEventListener("click", goBack);
+
+  function searchLibrary() {
+
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) {
+      showHome();
+      return;
+    }
+
+    currentLevel = "home";
+    browserTitle.textContent = "Search Results";
+    browserDescription.textContent =
+      "Matching categories, sections and book titles.";
+
+    browserBreadcrumb.textContent = "Digital Library  ›  Search";
+    backButton.hidden = false;
+    bookGrid.innerHTML = "";
+
+    let count = 0;
+
+    libraryData.forEach(function (category) {
+
+      if (category.name.toLowerCase().includes(query)) {
+        const card = makeSearchCard(
+          category.name,
+          "Library collection",
+          function () {
+            showSubcategories(category.name);
+          },
+          category.cover,
+          category.icon
+        );
+        bookGrid.appendChild(card);
+        count++;
+      }
+
+      category.subcategories.forEach(function (subcategory) {
+
+        if (subcategory.toLowerCase().includes(query)) {
+          const card = makeSearchCard(
+            subcategory,
+            category.name,
+            function () {
+              showBooks(category.name, subcategory);
+            },
+            category.cover,
+            category.icon
+          );
+          bookGrid.appendChild(card);
+          count++;
+        }
+
+        const books = category.books[subcategory] || [];
+
+        books.forEach(function (book) {
+
+          if (book.title.toLowerCase().includes(query)) {
+            const card = makeSearchCard(
+              book.title,
+              subcategory,
+              function () {
+                currentCategory = category.name;
+                currentSubcategory = subcategory;
+                showBookDetails(book);
+              },
+              category.cover,
+              "📘"
+            );
+            bookGrid.appendChild(card);
+            count++;
+          }
+
+        });
+
+      });
+
+    });
+
+    emptyMessage.textContent = "No matching resources found.";
+    emptyMessage.hidden = count !== 0;
+  }
+
+  function makeSearchCard(title, label, action, cover, icon) {
+
+    const card = document.createElement("article");
+    card.className = "book-card browser-card";
+
+    card.innerHTML = `
+      <div class="book-cover ${cover}">${icon}</div>
+      <div class="book-info">
+        <span class="book-category">${label}</span>
+        <h3>${title}</h3>
+        <p>Tap to explore.</p>
+      </div>
+    `;
+
+    card.addEventListener("click", action);
+
+    return card;
+  }
+
+  searchButton.addEventListener("click", searchLibrary);
+
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") searchLibrary();
+  });
+
+  searchInput.addEventListener("input", searchLibrary);
+
   clearButton.addEventListener("click", function () {
 
     searchInput.value = "";
-    selectedCategory = "All Books";
 
     categoryButtons.forEach(function (button) {
       button.classList.remove("active");
     });
 
-    filterBooks();
+    showHome();
 
   });
 
-  filterBooks();
+  showHome();
 
 });
