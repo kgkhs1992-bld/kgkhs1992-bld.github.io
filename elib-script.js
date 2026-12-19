@@ -331,7 +331,7 @@ if (book.cover) {
   coverImage.alt = book.title + " cover";
   coverImage.style.width = "180px";
   coverImage.style.height = "240px";
-  coverImage.style.objectFit = "cover";
+ coverImage.style.objectFit = "contain";
   coverImage.style.display = "block";
   coverImage.style.margin = "0 auto 15px";
   info.appendChild(coverImage);
