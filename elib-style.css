@@ -477,3 +477,57 @@ body {
 }
 
 }
+/* DIGITAL LIBRARY BOOK COVER CARD DESIGN */
+.browser-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.browser-card .book-cover {
+  height: 230px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f3f6fa;
+  padding: 0;
+}
+
+.browser-card .book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.browser-card .book-info {
+  padding: 14px;
+  background: #ffffff;
+}
+
+.browser-card .book-category {
+  font-size: 11px;
+  color: #087c9a;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.browser-card .book-info h3 {
+  font-size: 15px;
+  color: #173b5c;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.browser-card .book-info p {
+  font-size: 12px;
+  color: #687789;
+  margin-top: 8px;
+}
