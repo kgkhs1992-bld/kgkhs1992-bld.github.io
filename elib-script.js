@@ -325,7 +325,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const info = document.createElement("div");
     info.className = "book-info";
-
+if (book.cover) {
+  const coverImage = document.createElement("img");
+  coverImage.src = book.cover;
+  coverImage.alt = book.title + " cover";
+  coverImage.style.width = "180px";
+  coverImage.style.height = "240px";
+  coverImage.style.objectFit = "cover";
+  coverImage.style.display = "block";
+  coverImage.style.margin = "0 auto 15px";
+  info.appendChild(coverImage);
+}
     const heading = document.createElement("h3");
     heading.textContent = book.title;
 
