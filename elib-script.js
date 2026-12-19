@@ -35,7 +35,15 @@ document.addEventListener("DOMContentLoaded", function () {
         "ପ୍ରବନ୍ଧ (Essays)",
         "ଜୀବନୀ (Biographies)"
       ],
-      books: {}
+     books: {
+  "ଗଳ୍ପ (Stories)": [
+    {
+      title: "କୃପଣ ବାପା (The Miserly Father)",
+      pdf: "https://neoliterate.ciil.org/digitize/data/files/Odiya/s116-odiya.pdf",
+      cover: "images/miserly-father-cover.png"
+    }
+  ]
+}
     },
     {
       name: "English Literature",
