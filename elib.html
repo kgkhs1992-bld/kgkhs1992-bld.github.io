@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KGKHS Beldandia Digital Library - Read and explore educational resources.">
+  <title>KGKHS Digital Library | Beldandia</title>
+  <link rel="stylesheet" href="elib-style.css">
+</head>
+<body>
+
+<header class="library-header">
+  <div class="brand">
+    <div class="brand-logo">KGKHS</div>
+    <div>
+      <h1>KARUA GADADHAR KAR HIGH SCHOOL</h1>
+      <p>BELDANDIA, BASTA, BALASORE, ODISHA</p>
+      <span>DIGITAL LIBRARY</span>
+    </div>
+  </div>
+  <a class="home-link" href="index.html">← School Home</a>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">KNOWLEDGE • LEARNING • DISCOVERY</p>
+    <h2>Welcome to Our Digital Library</h2>
+    <p>Explore books, textbooks, study materials and learning resources.</p>
+
+    <div class="search-area">
+      <input type="search" id="bookSearch"
+        placeholder="Search books, subjects or study materials..."
+        aria-label="Search library resources">
+      <button id="searchButton" type="button">Search</button>
+    </div>
+  </section>
+
+  <section class="library-content">
+    <div class="main-library">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE</p>
+          <h2>Browse Categories</h2>
+        </div>
+        <button class="clear-search" id="clearSearch" type="button">Clear Search</button>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="Odia Literature">
+          <span>📚</span><strong>Odia Literature</strong>
+        </button>
+        <button class="category-card" data-category="English Literature">
+          <span>📖</span><strong>English Literature</strong>
+        </button>
+        <button class="category-card" data-category="Mathematics">
+          <span>➗</span><strong>Mathematics</strong>
+        </button>
+        <button class="category-card" data-category="Science">
+          <span>🔬</span><strong>Science</strong>
+        </button>
+        <button class="category-card" data-category="History">
+          <span>🏛️</span><strong>History</strong>
+        </button>
+        <button class="category-card" data-category="Geography">
+          <span>🌍</span><strong>Geography</strong>
+        </button>
+        <button class="category-card" data-category="General Knowledge">
+          <span>💡</span><strong>General Knowledge</strong>
+        </button>
+        <button class="category-card" data-category="Reference Books">
+          <span>📕</span><strong>Reference Books</strong>
+        </button>
+        <button class="category-card" data-category="Children's Books">
+          <span>🧒</span><strong>Children's Books</strong>
+        </button>
+        <button class="category-card" data-category="All Books">
+          <span>📚</span><strong>All Books</strong>
+        </button>
+      </div>
+
+      <div class="section-heading featured-heading">
+        <div>
+          <p class="eyebrow">START READING</p>
+          <h2>Featured Resources</h2>
+        </div>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <article class="book-card" data-category="Odia Literature">
+          <div class="book-cover odia-cover">ଓଡ଼ିଆ</div>
+          <div class="book-info">
+            <span class="book-category">Odia Literature</span>
+            <h3>Odia Reading Collection</h3>
+            <p>Explore Odia language and literature.</p>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="English Literature">
+          <div class="book-cover english-cover">ENGLISH</div>
+          <div class="book-info">
+            <span class="book-category">English Literature</span>
+            <h3>English Reading Collection</h3>
+            <p>Improve your English reading skills.</p>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="Mathematics">
+          <div class="book-cover maths-cover">MATHS</div>
+          <div class="book-info">
+            <span class="book-category">Mathematics</span>
+            <h3>Mathematics Resources</h3>
+            <p>Learn mathematical concepts and methods.</p>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="Science">
+          <div class="book-cover science-cover">SCIENCE</div>
+          <div class="book-info">
+            <span class="book-category">Science</span>
+            <h3>Science Collection</h3>
+            <p>Discover the world of science.</p>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="History">
+          <div class="book-cover history-cover">HISTORY</div>
+          <div class="book-info">
+            <span class="book-category">History</span>
+            <h3>History Resources</h3>
+            <p>Explore events from the past.</p>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="Geography">
+          <div class="book-cover geography-cover">GEOGRAPHY</div>
+          <div class="book-info">
+            <span class="book-category">Geography</span>
+            <h3>Geography Resources</h3>
+            <p>Understand our earth and environment.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-message" id="emptyMessage" hidden>
+        No matching resources found. Please try another search.
+      </p>
+    </div>
+
+    <aside class="library-sidebar">
+      <div class="sidebar-card">
+        <h3>Our Library</h3>
+        <div class="library-stat">
+          <strong>1,352</strong>
+          <span>Books in School Library</span>
+        </div>
+        <p>Knowledge is the key to a brighter future.</p>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Quick Links</h3>
+        <a href="index.html">School Website</a>
+        <a href="index.html#academics">Academics</a>
+        <a href="index.html#notices">School Notices</a>
+        <a href="index.html#contact">Contact School</a>
+      </div>
+
+      <div class="sidebar-card guide-card">
+        <h3>Library Guide</h3>
+        <p>Choose a category or enter a title, subject or keyword in the search box to explore resources.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="library-footer">
+  <h3>KGKHS DIGITAL LIBRARY</h3>
+  <p>Karua Gadadhar Kar High School, Beldandia, Basta, Balasore, Odisha</p>
+  <p>ESTD. 1992</p>
+  <a href="index.html">Return to School Website</a>
+</footer>
+
+<script src="elib-script.js"></script>
+</body>
+</html>
