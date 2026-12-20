@@ -531,3 +531,114 @@ body {
   color: #687789;
   margin-top: 8px;
 }
+
+/* KGKHS OPEN DIGITAL BOOKS DESIGN */
+
+.open-digital-section {
+  max-width: 1250px;
+  margin: 45px auto;
+  padding: 30px 22px;
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 14px;
+}
+
+.open-digital-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.open-digital-heading h2 {
+  color: #17395e;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.open-digital-heading > p:last-child {
+  color: #687789;
+  font-size: 14px;
+}
+
+.open-digital-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.open-digital-card {
+  min-height: 105px;
+  padding: 18px 10px;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  background: #f5f8fc;
+  color: #244362;
+  font-size: 27px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: 0.2s;
+}
+
+.open-digital-card strong {
+  font-size: 14px;
+}
+
+.open-digital-card:hover,
+.open-digital-card.active {
+  background: #eaf3fb;
+  border-color: #087c9a;
+  transform: translateY(-2px);
+}
+
+.open-digital-browser {
+  margin-top: 28px;
+  padding: 20px;
+  background: #f5f8fc;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.open-digital-browser h3 {
+  color: #17395e;
+  margin-bottom: 8px;
+}
+
+.open-digital-browser p {
+  color: #687789;
+  font-size: 13px;
+}
+
+#openDigitalBookGrid {
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .open-digital-section {
+    margin: 25px 12px;
+    padding: 20px 14px;
+  }
+
+  .open-digital-heading h2 {
+    font-size: 21px;
+  }
+
+  .open-digital-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .open-digital-card {
+    min-height: 95px;
+    font-size: 24px;
+  }
+
+  .open-digital-card strong {
+    font-size: 12px;
+  }
+}
+
+/* END KGKHS OPEN DIGITAL BOOKS DESIGN */
+
