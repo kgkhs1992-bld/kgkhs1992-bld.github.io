@@ -159,6 +159,36 @@ document.addEventListener("DOMContentLoaded", function () {
             price: "₹30",
             notes: "Publication details need verification"
           }
+         ],
+        "ଉପନ୍ୟାସ (Novels)": [
+          {
+            title: "ରାଜନନ୍ଦିନୀ",
+            englishTitle: "Rajanandini",
+            author: "Sanjukta Mohapatra",
+            publisher: "Not visible in catalogue",
+            numberOfBooks: 1,
+            condition: "GOOD",
+            notes: "Publication details incomplete"
+          },
+          {
+            title: "ଟମ୍ ସୟର",
+            englishTitle: "Tom Sawyer",
+            author: "Original: Mark Twain; Translator: Prof. Sridhar Das",
+            publisher: "Granthamandir, Cuttack",
+            price: "₹75",
+            numberOfBooks: 1,
+            condition: "GOOD",
+            notes: "Odia translation"
+          },
+          {
+            title: "ଦର୍ପଚୂର୍ଣ୍ଣ",
+            englishTitle: "Darpachurna",
+            author: "Original: Saratchandra; Translated by Sheikh Karim",
+            publisher: "AROHEE, Kalyani Nagar, Cuttack",
+            price: "₹45",
+            numberOfBooks: 1,
+            condition: "GOOD"
+          }
         ]
       }
     },
