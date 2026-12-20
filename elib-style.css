@@ -642,3 +642,61 @@ body {
 
 /* END KGKHS OPEN DIGITAL BOOKS DESIGN */
 
+/* OPEN DIGITAL BOOK RESOURCE CARDS */
+
+#openDigitalBookGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.open-digital-resource-card {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(23, 57, 94, 0.07);
+}
+
+.open-digital-resource-card h4 {
+  color: #17395e;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.open-digital-resource-card p {
+  color: #687789;
+  font-size: 13px;
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.open-digital-resource-card .pdf-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #0b3a60;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.open-digital-resource-card .pdf-link:hover {
+  background: #087c9a;
+}
+
+@media (max-width: 600px) {
+  #openDigitalBookGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .open-digital-resource-card {
+    padding: 16px;
+  }
+}
+
+/* END OPEN DIGITAL BOOK RESOURCE CARDS */
