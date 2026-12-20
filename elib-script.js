@@ -544,7 +544,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     browserTitle.textContent = book.title;
     browserDescription.textContent =
-      "Book information and PDF availability.";
+      "Complete book catalogue information.";
 
     browserBreadcrumb.textContent =
       "Digital Library  ›  " + currentCategory +
@@ -558,24 +558,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const info = document.createElement("div");
     info.className = "book-info";
-if (book.cover) {
-  const coverImage = document.createElement("img");
-  coverImage.src = book.cover;
-  coverImage.alt = book.title + " cover";
-  coverImage.style.width = "180px";
-  coverImage.style.height = "240px";
- coverImage.style.objectFit = "contain";
-  coverImage.style.display = "block";
-  coverImage.style.margin = "0 auto 15px";
-  info.appendChild(coverImage);
-}
+
+    if (book.cover) {
+      const coverImage = document.createElement("img");
+      coverImage.src = book.cover;
+      coverImage.alt = book.title + " cover";
+      coverImage.style.width = "180px";
+      coverImage.style.height = "240px";
+      coverImage.style.objectFit = "contain";
+      coverImage.style.display = "block";
+      coverImage.style.margin = "0 auto 15px";
+      info.appendChild(coverImage);
+    }
+
     const heading = document.createElement("h3");
     heading.textContent = book.title;
+    info.appendChild(heading);
+
+    const details = [
+      ["Author", book.author],
+      ["Publisher", book.publisher],
+      ["Edition", book.edition],
+      ["Price", book.price],
+      ["Copies Available", book.numberOfBooks],
+      ["Condition", book.condition],
+      ["Additional Information", book.notes]
+    ];
+
+    details.forEach(function (item) {
+      if (item[1] !== undefined && item[1] !== "") {
+        const row = document.createElement("p");
+        row.textContent = item[0] + ": " + item[1];
+        info.appendChild(row);
+      }
+    });
 
     const status = document.createElement("p");
 
     if (book.pdf) {
-
       status.textContent = "PDF is available.";
 
       const link = document.createElement("a");
@@ -585,17 +605,13 @@ if (book.cover) {
       link.className = "pdf-link";
       link.textContent = "Open / Download PDF";
 
-      info.appendChild(heading);
       info.appendChild(status);
       info.appendChild(link);
 
     } else {
-
-      status.textContent = "PDF not available yet. Please visit again later.";
-
-      info.appendChild(heading);
+      status.textContent =
+        "PDF not available yet. Please visit again later.";
       info.appendChild(status);
-
     }
 
     card.appendChild(info);
@@ -603,7 +619,6 @@ if (book.cover) {
 
     emptyMessage.hidden = true;
   }
-
   function goBack() {
 
     if (currentLevel === "detail") {
