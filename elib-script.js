@@ -250,7 +250,19 @@ document.addEventListener("DOMContentLoaded", function () {
         "Essays",
         "Grammar / Reference"
       ],
-      books: {}
+         books: {
+        "Grammar / Reference": [
+          {
+            title: "Higher Secondary Practical English Grammar",
+            englishTitle: "Higher Secondary Practical English Grammar",
+            author: "R. N. Panda",
+            publisher: "Banirupa, Banka Bazar, Cuttack-2",
+            edition: "9th edition 1993; 10th edition 1994; Reprint 1995",
+            price: "₹55",
+            numberOfBooks: 1
+          }
+        ]
+      }
     },
     {
       name: "Mathematics",
