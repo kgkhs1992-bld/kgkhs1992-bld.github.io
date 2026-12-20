@@ -212,6 +212,19 @@ document.addEventListener("DOMContentLoaded", function () {
             condition: "GOOD",
             notes: "ISBN differs between cover/back and inside page; verify"
           }
+               ],
+        "ପ୍ରବନ୍ଧ (Essays)": [
+          {
+            title: "ଆଶାର କିମିଆ ଓ ଅନ୍ୟାନ୍ୟ ପ୍ରବନ୍ଧ",
+            englishTitle: "Ashara Kimia O Anyanya Prabandha",
+            author: "Dr. Padarabinda Rath",
+            publisher: "Lipika, Nizigarh Kurukhi, Puri",
+            edition: "1st edition, 2018",
+            price: "₹200",
+            numberOfBooks: 1,
+            condition: "GOOD",
+            notes: "ISBN 978-81-89778-81-1"
+          }
         ]
       }
     },
