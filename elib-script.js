@@ -807,7 +807,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
   });
 
-  // KGKHS OPEN DIGITAL BOOKS CATEGORY NAVIGATION
+  
+  // KGKHS OPEN DIGITAL BOOKS
+
+  const openDigitalResources = {
+    "Odia Books": [
+      {
+        title: "ପଦ୍ମପାଖୁଡ଼ା (Padmapakhuda)",
+        author: "Padma Charan Pattanaik",
+        type: "Poetry",
+        year: "1936",
+        source: "Odiapedia / Odia Bibhaba",
+        url: "https://odiapedia.com/library/padmapakhuda-1936"
+      },
+      {
+        title: "ପୁଷ୍ପମାଳା (Puspamala)",
+        author: "Fakir Mohan Senapati",
+        type: "Poetry",
+        year: "1894",
+        source: "Odiapedia",
+        url: "https://odiapedia.com/library/puspamala-1894"
+      },
+      {
+        title: "କବିତାବଳୀ (Kabitabali)",
+        author: "Radhanath Ray",
+        type: "Poetry",
+        year: "1924",
+        source: "Odiapedia / Odia Bibhaba",
+        url: "https://odiapedia.com/library/kabitabali-1924"
+      },
+      {
+        title: "ଲକ୍ଷ୍ମୀକାନ୍ତ ମହାପାତ୍ରଙ୍କ ଶ୍ରେଷ୍ଠ ଗଳ୍ପ",
+        author: "Laxmikanta Mohapatra",
+        type: "Stories",
+        year: "2012 scan",
+        source: "Odiapedia / Odia Bibhaba",
+        url: "https://odiapedia.com/library/lakshmikanta-mahapatranka-srestha-galpa-2012"
+      },
+      {
+        title: "ଓଡ଼ିଆଙ୍କ କାନ୍ଦଣା (Odianka Kandana)",
+        author: "Kuntala Kumari Sabat",
+        type: "Poetry",
+        year: "1936",
+        source: "Odiapedia",
+        url: "https://odiapedia.com/library/odianka-kandana-1936"
+      }
+    ]
+  };
 
   const openDigitalButtons =
     document.querySelectorAll(".open-digital-card");
@@ -826,11 +872,9 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
       const selectedCategory = button.dataset.openCategory;
+      const resources = openDigitalResources[selectedCategory] || [];
 
       openDigitalTitle.textContent = selectedCategory;
-
-      openDigitalMessage.textContent =
-        "Resources in this category will be added after verification.";
 
       openDigitalBookGrid.innerHTML = "";
 
@@ -840,11 +884,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
       button.classList.add("active");
 
+      if (resources.length === 0) {
+        openDigitalMessage.textContent =
+          "New resources will be added to this category after verification.";
+        return;
+      }
+
+      openDigitalMessage.textContent =
+        resources.length + " verified reading resources. Select a book to read.";
+
+      resources.forEach(function (book) {
+
+        const card = document.createElement("article");
+        card.className = "open-digital-resource-card";
+
+        const title = document.createElement("h4");
+        title.textContent = book.title;
+
+        const author = document.createElement("p");
+        author.textContent = "Author: " + book.author;
+
+        const type = document.createElement("p");
+        type.textContent = book.type + " | " + book.year;
+
+        const source = document.createElement("p");
+        source.textContent = "Source: " + book.source;
+
+        const link = document.createElement("a");
+        link.href = book.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "pdf-link";
+        link.textContent = "Open / Read Book";
+
+        card.appendChild(title);
+        card.appendChild(author);
+        card.appendChild(type);
+        card.appendChild(source);
+        card.appendChild(link);
+
+        openDigitalBookGrid.appendChild(card);
+
+      });
+
     });
 
   });
 
-  // END KGKHS OPEN DIGITAL BOOKS NAVIGATION
+  // END KGKHS OPEN DIGITAL BOOKS
+
 
   showHome();
 
