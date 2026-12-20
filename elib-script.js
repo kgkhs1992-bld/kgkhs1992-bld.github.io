@@ -200,6 +200,18 @@ document.addEventListener("DOMContentLoaded", function () {
             numberOfBooks: 1,
             condition: "GOOD"
           }
+             ],
+        "ନାଟକ (Drama)": [
+          {
+            title: "ବିଶ୍ୱର ମଞ୍ଚାୟନ: ଓଡ଼ିଆ ରାଜନୈତିକ ନାଟକ",
+            author: "Dr. Arjun Kar",
+            publisher: "Bidya Bharati, Balasore",
+            edition: "First edition 2010; print 2020",
+            price: "₹300",
+            numberOfBooks: 1,
+            condition: "GOOD",
+            notes: "ISBN differs between cover/back and inside page; verify"
+          }
         ]
       }
     },
