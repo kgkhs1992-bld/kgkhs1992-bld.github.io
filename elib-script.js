@@ -364,7 +364,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "Office Administration / Drafting",
         "Letter Writing / Language Skills",
         "English Essays and Letter Writing"
-      books: {}
+          ],
+        books: {}
     },
     {
       name: "Children's Books",
