@@ -242,12 +242,13 @@ document.addEventListener("DOMContentLoaded", function () {
       icon: "📖",
       cover: "english-cover",
       subcategories: [
-        "Prose",
+              "Prose",
         "Poetry",
         "Stories",
         "Novels",
         "Drama",
-        "Essays"
+        "Essays",
+        "Grammar / Reference"
       ],
       books: {}
     },
