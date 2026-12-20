@@ -130,8 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
             price: "₹160"
           },
           {
-              {
-            title: "କେତେ ଲୋକ କେତେ ଦୁଃଖ",
+               title: "କେତେ ଲୋକ କେତେ ଦୁଃଖ",
             author: "Rabinarayan Dash",
             publisher: "Pen in Books, Bhubaneswar",
             edition: "2020"
