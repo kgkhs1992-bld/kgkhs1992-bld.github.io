@@ -130,10 +130,28 @@ document.addEventListener("DOMContentLoaded", function () {
             price: "₹160"
           },
           {
-            title: "କେତେ ଲୋକ କେତେ ଦୁଃଖ",
-            author: "Rabinarayan Dash",
-            publisher: "Pen in Books, Bhubaneswar"
-          }
+           {
+  title: "କେତେ ଲୋକ କେତେ ଦୁଃଖ",
+  author: "Rabinarayan Dash",
+  publisher: "Pen in Books, Bhubaneswar"
+},
+{
+  title: "ଜାପାନ ଜାତକ",
+  author: "Radhanath Rath",
+  publisher: "Orissa Multi Media, Cuttack",
+  edition: "4th edition, 2020",
+  price: "₹100"
+},
+{
+  title: "ଭୂତ କାହାଣୀ",
+  author: "ପଣ୍ଡିତ ଶ୍ରୀରାମ ଶର୍ମା ଆଚାର୍ଯ୍ୟ",
+  edition: "Reprint 2009",
+  price: "₹10"
+},
+{
+  title: "ଶେକ୍ସପିଅର କାହାଣୀ [ପ୍ରଥମ ଖଣ୍ଡ]",
+  price: "₹30"
+}
         ]
       }
     },
