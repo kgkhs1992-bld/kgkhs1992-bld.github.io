@@ -35,15 +35,107 @@ document.addEventListener("DOMContentLoaded", function () {
         "ପ୍ରବନ୍ଧ (Essays)",
         "ଜୀବନୀ (Biographies)"
       ],
-     books: {
-  "ଗଳ୍ପ (Stories)": [
-    {
-      title: "କୃପଣ ବାପା (The Miserly Father)",
-      pdf: "https://neoliterate.ciil.org/digitize/data/files/Odiya/s116-odiya.pdf",
-      cover: "images/miserly-father-cover.png"
-    }
-  ]
-}
+        books: {
+        "ଗଳ୍ପ (Stories)": [
+          {
+            title: "କୃପଣ ବାପା (The Miserly Father)",
+            pdf: "https://neoliterate.ciil.org/digitize/data/files/Odiya/s116-odiya.pdf",
+            cover: "images/miserly-father-cover.png"
+          },
+          {
+            title: "ଭସା ବାଦଲର ଛାଇ",
+            author: "ଶ୍ରୀ କାର୍ତ୍ତିକେଶ୍ୱର ଲେଙ୍କା",
+            publisher: "Binapani Prakashan",
+            price: "₹90"
+          },
+          {
+            title: "ସେମାନଙ୍କ ଶ୍ରେଷ୍ଠଗଳ୍ପ",
+            author: "Kishore Panigrahi (Translator)",
+            publisher: "Timepass, Bhubaneswar",
+            price: "₹125"
+          },
+          {
+            title: "ମରଣ ସହ ହାତାହାତି",
+            author: "Dr. Mahapatra Anandashankar Mishra",
+            publisher: "Bidya Bharati, Balasore",
+            price: "₹90"
+          },
+          {
+            title: "ମନୋଜ ଦାସଙ୍କ କଥା ଓ କାହାଣୀ",
+            author: "Manoj Das",
+            publisher: "Friends’ Publishers, Cuttack",
+            price: "₹250"
+          },
+          {
+            title: "କାହିବାକୁ ଲାଜ",
+            author: "Dr. Choudhury Satyabrata Nanda",
+            publisher: "S.B. Publications, Cuttack",
+            price: "₹100"
+          },
+          {
+            title: "ଇମୋଜି",
+            author: "Lipsa Patel",
+            publisher: "Aditya Bharat, Cuttack",
+            price: "₹160"
+          },
+          {
+            title: "ଶ୍ରେଷ୍ଠ ଗଳ୍ପ",
+            author: "Arya Yajnadatta",
+            publisher: "AGRADUTA, Cuttack",
+            price: "₹300"
+          },
+          {
+            title: "ନଚିକେତାର ହାଟ",
+            author: "Uttam Kumar Pradhan",
+            publisher: "Apurba, Bhubaneswar",
+            price: "₹150"
+          },
+          {
+            title: "ଭାରତର ଶ୍ରେଷ୍ଠ ଲୋକକାହାଣୀ",
+            author: "Dr. Ramesh Patri",
+            publisher: "Bolangir Student’s Store",
+            price: "₹150"
+          },
+          {
+            title: "ଶିବଦାସ",
+            author: "Rajendra Rouli",
+            publisher: "Aditya Bharat, Cuttack",
+            price: "₹160"
+          },
+          {
+            title: "ଲଘୁକଥା",
+            author: "Yogesh Bansidhar Mishra",
+            publisher: "Bansidhar Paribar",
+            price: "₹40"
+          },
+          {
+            title: "ଘାସଫୁଲ",
+            author: "Sarat Kumar Dash",
+            publisher: "Pen in Books",
+            price: "₹199"
+          },
+          {
+            title: "ନିର୍ଜନ ଦ୍ୱୀପ",
+            author: "Amaresh Biswal"
+          },
+          {
+            title: "ମାଙ୍କଡ଼ ବୈଦ୍ୟ",
+            author: "Sushree Daulat Pandey",
+            notes: "Translated/edited by Dr. Sanatan Mohanty"
+          },
+          {
+            title: "ଛାଇ ମଣିଷ",
+            author: "Annapurna Mohanty",
+            publisher: "Padatika, Cuttack",
+            price: "₹160"
+          },
+          {
+            title: "କେତେ ଲୋକ କେତେ ଦୁଃଖ",
+            author: "Rabinarayan Dash",
+            publisher: "Pen in Books, Bhubaneswar"
+          }
+        ]
+      }
     },
     {
       name: "English Literature",
