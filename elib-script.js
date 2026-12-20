@@ -225,6 +225,15 @@ document.addEventListener("DOMContentLoaded", function () {
             condition: "GOOD",
             notes: "ISBN 978-81-89778-81-1"
           }
+              ],
+        "ଜୀବନୀ (Biographies)": [
+          {
+            title: "ମହିମା ଭକ୍ତ ଭୀମ ଭୋଇ",
+            author: "ଉତ୍କଳ ଶ୍ରୀ ସଚ୍ଚିଦାନନ୍ଦ ପରିଡ଼ା",
+            numberOfBooks: 3,
+            condition: "GOOD",
+            notes: "Biography / Religious; classification provisional"
+          }
         ]
       }
     },
