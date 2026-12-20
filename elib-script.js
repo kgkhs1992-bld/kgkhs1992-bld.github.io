@@ -807,6 +807,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
   });
 
+  // KGKHS OPEN DIGITAL BOOKS CATEGORY NAVIGATION
+
+  const openDigitalButtons =
+    document.querySelectorAll(".open-digital-card");
+
+  const openDigitalTitle =
+    document.getElementById("openDigitalTitle");
+
+  const openDigitalMessage =
+    document.getElementById("openDigitalMessage");
+
+  const openDigitalBookGrid =
+    document.getElementById("openDigitalBookGrid");
+
+  openDigitalButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      const selectedCategory = button.dataset.openCategory;
+
+      openDigitalTitle.textContent = selectedCategory;
+
+      openDigitalMessage.textContent =
+        "Resources in this category will be added after verification.";
+
+      openDigitalBookGrid.innerHTML = "";
+
+      openDigitalButtons.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+    });
+
+  });
+
+  // END KGKHS OPEN DIGITAL BOOKS NAVIGATION
+
   showHome();
 
 });
