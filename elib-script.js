@@ -274,7 +274,20 @@ document.addEventListener("DOMContentLoaded", function () {
         "Biology",
         "Environment"
       ],
-      books: {}
+           books: {
+        "Environment": [
+          {
+            title: "ଆମ ଜୀବନ ଓ ପରିବେଶ",
+            englishTitle: "Ama Jibana O Paribesha",
+            author: "Sushant Kishore Mahanti",
+            publisher: "Creative, Balasore",
+            edition: "2020",
+            price: "₹120",
+            numberOfBooks: 1,
+            condition: "GOOD"
+          }
+        ]
+      }
     },
     {
       name: "History",
