@@ -189,6 +189,17 @@ document.addEventListener("DOMContentLoaded", function () {
             numberOfBooks: 1,
             condition: "GOOD"
           }
+        ],
+        "ପଦ୍ୟ (Poetry)": [
+          {
+            title: "କିଛି ଛିଣ୍ଡା କାଗଜ ର ବାସ୍ନା",
+            englishTitle: "Kichhi Chhinda Kagajara Basna",
+            author: "Rabinarayan Dash",
+            publisher: "Chandrabhaga Prakashani",
+            edition: "2nd edition, 2015",
+            numberOfBooks: 1,
+            condition: "GOOD"
+          }
         ]
       }
     },
