@@ -286,6 +286,29 @@ document.addEventListener("DOMContentLoaded", function () {
             numberOfBooks: 1,
             condition: "GOOD"
           }
+               ],
+        "Biology": [
+          {
+            title: "ଔଷଧୀୟ ବୃକ୍ଷଲତା",
+            englishTitle: "Oushadhya Brukhyalata",
+            author: "Rajakrushna Mohanty",
+            publisher: "Konark Publishers, Cuttack",
+            edition: "2nd edition, 2021",
+            price: "₹270",
+            numberOfBooks: 1,
+            condition: "GOOD"
+          },
+          {
+            title: "ଚାରିଗୋଡ଼ିଆଙ୍କ ଚାଲିଚଳନା",
+            englishTitle: "Charigodianka Chhalichalana",
+            author: "Padarabinda Mohapatra",
+            publisher: "GYANA-BIGYANIKA, Cuttack",
+            edition: "1st edition, 2018",
+            price: "₹48",
+            numberOfBooks: 1,
+            condition: "GOOD",
+            notes: "Edited by Manorama Mohapatra; ISBN 978-93-81756-53-9"
+          }
         ]
       }
     },
