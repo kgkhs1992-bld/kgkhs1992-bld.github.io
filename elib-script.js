@@ -355,11 +355,15 @@ document.addEventListener("DOMContentLoaded", function () {
       icon: "📕",
       cover: "history-cover",
       subcategories: [
-        "Dictionaries",
+             "Dictionaries",
         "Encyclopedias",
         "Atlases",
-        "Yearbooks"
-      ],
+        "Yearbooks",
+        "Religion / Philosophy",
+        "English Grammar",
+        "Office Administration / Drafting",
+        "Letter Writing / Language Skills",
+        "English Essays and Letter Writing"
       books: {}
     },
     {
