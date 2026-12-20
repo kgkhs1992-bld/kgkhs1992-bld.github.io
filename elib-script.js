@@ -365,7 +365,17 @@ document.addEventListener("DOMContentLoaded", function () {
         "Letter Writing / Language Skills",
         "English Essays and Letter Writing"
           ],
-        books: {}
+              books: {
+          "Religion / Philosophy": [
+            {
+              title: "ବ୍ରହ୍ମଜ୍ଞାନ ଓ ଭକ୍ତିଯୋଗ – ଦ୍ୱିତୀୟ ଖଣ୍ଡ",
+              englishTitle: "Brahmajñana O Bhaktiyoga – Vol. 2",
+              author: "ବ୍ରହ୍ମାବଧୂତ ଜ୍ଞାନସେନ ବାବା",
+              publisher: "Compiled and published by ଶ୍ରୀ ସଚ୍ଚିଦାନନ୍ଦ ପରିଡ଼ା and ଭକ୍ତ ମହିମା ସମାଜ ମହିମାଗାଦି, ଯୋରନ୍ଦା",
+              numberOfBooks: 1
+            }
+          ]
+        }
     },
     {
       name: "Children's Books",
