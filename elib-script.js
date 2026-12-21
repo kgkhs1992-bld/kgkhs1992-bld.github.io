@@ -1091,3 +1091,381 @@ document.addEventListener("DOMContentLoaded", function () {
   showHome();
 
 });
+
+
+// =====================================================
+// KGKHS LIBRARY ADMIN - EXCEL CATALOGUE UPLOAD
+// Uses the existing authorised School Admin account
+// =====================================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const SUPABASE_URL = "https://tpnsjuajpsrclzbyqldt.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_BJJsT6hN4F1wHIrncc-mFw_YaAvaPZx";
+  const ADMIN_UID = "6c7b8495-76af-4d41-a05a-f57f88c7475c";
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const el = id => document.getElementById(id);
+
+  const panel = el("libraryAdminPanel");
+  const toggle = el("libraryAdminToggle");
+  const loginBox = el("libraryAdminLogin");
+  const workspace = el("libraryAdminWorkspace");
+  const loginStatus = el("libraryAdminLoginStatus");
+  const uploadStatus = el("libraryAdminUploadStatus");
+  const previewBox = el("libraryExcelPreview");
+  const confirmButton = el("libraryConfirmButton");
+
+  let preparedRows = [];
+  let validPreview = false;
+
+  if (!panel || !toggle) return;
+
+  function showMessage(element, message, isError = false) {
+    element.textContent = message;
+    element.style.color = isError ? "#b00020" : "#176b35";
+  }
+
+  function showWorkspace(user) {
+    loginBox.hidden = true;
+    workspace.hidden = false;
+    el("libraryAdminSignedInAs").textContent = user.email || "Authorised Admin";
+  }
+
+  async function checkAdmin() {
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user || data.user.id !== ADMIN_UID) {
+      await client.auth.signOut();
+      loginBox.hidden = false;
+      workspace.hidden = true;
+      return false;
+    }
+
+    showWorkspace(data.user);
+    return true;
+  }
+
+  toggle.addEventListener("click", async function () {
+    panel.hidden = !panel.hidden;
+
+    if (!panel.hidden) {
+      await checkAdmin();
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // EXISTING SCHOOL ADMIN LOGIN
+  el("libraryAdminLoginButton").addEventListener("click", async function () {
+    const email = el("libraryAdminEmail").value.trim();
+    const password = el("libraryAdminPassword").value;
+
+    if (!email || !password) {
+      showMessage(loginStatus, "Enter your existing Admin email and password.", true);
+      return;
+    }
+
+    showMessage(loginStatus, "Checking Admin credentials...");
+
+    const { data, error } = await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      showMessage(loginStatus, error.message, true);
+      return;
+    }
+
+    if (!data.user || data.user.id !== ADMIN_UID) {
+      await client.auth.signOut();
+      showMessage(loginStatus, "This account is not authorised as School Admin.", true);
+      return;
+    }
+
+    showMessage(loginStatus, "Admin login successful.");
+    showWorkspace(data.user);
+  });
+
+  // LOGOUT
+  el("libraryAdminLogoutButton").addEventListener("click", async function () {
+    await client.auth.signOut();
+    loginBox.hidden = false;
+    workspace.hidden = true;
+    preparedRows = [];
+    validPreview = false;
+    confirmButton.disabled = true;
+    previewBox.replaceChildren();
+    showMessage(loginStatus, "You have logged out.");
+  });
+
+  function normalise(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  function getValue(row, aliases) {
+    const keys = Object.keys(row);
+    for (const alias of aliases) {
+      const target = normalise(alias);
+      const found = keys.find(key => normalise(key) === target);
+      if (found !== undefined) return row[found];
+    }
+    return "";
+  }
+
+  function clean(value) {
+    if (value === undefined || value === null) return null;
+    const result = String(value).trim();
+    return result === "" ? null : result;
+  }
+
+  function makeBook(row) {
+    const combined = clean(getValue(row, [
+      "Edition / Year / Price",
+      "Edition Year Price",
+      "Edition"
+    ]));
+
+    const quantityRaw = clean(getValue(row, [
+      "NUMBER OF BOOKS",
+      "Number of Books",
+      "Quantity"
+    ]));
+
+    let quantity = null;
+    if (quantityRaw !== null) {
+      quantity = Number(quantityRaw);
+    }
+
+    return {
+      book_id: clean(getValue(row, ["Book ID", "Book_ID", "ID"])),
+      title_odia: clean(getValue(row, [
+        "Title (Odia / Original)",
+        "Title Odia Original",
+        "Odia Title",
+        "Title"
+      ])),
+      title_english: clean(getValue(row, [
+        "English / Alternate Title",
+        "English Title",
+        "Alternate Title"
+      ])),
+      author: clean(getValue(row, [
+        "Author / Translator",
+        "Author",
+        "Translator"
+      ])),
+      publisher: clean(getValue(row, ["Publisher"])),
+      edition: combined,
+      edition_year_price: combined,
+      main_category: clean(getValue(row, [
+        "Main Category",
+        "Category"
+      ])),
+      subcategory: clean(getValue(row, [
+        "Subcategory",
+        "Sub Category"
+      ])),
+      price: null,
+      quantity: quantity,
+      condition: clean(getValue(row, [
+        "CONDITION OF THE BOOK",
+        "Condition of Book",
+        "Condition"
+      ])),
+      cover_url: null,
+      pdf_url: null,
+      notes: clean(getValue(row, [
+        "Notes / Verification",
+        "Notes",
+        "Verification"
+      ]))
+    };
+  }
+
+  // READ AND PREVIEW EXCEL
+  el("libraryPreviewButton").addEventListener("click", async function () {
+
+    validPreview = false;
+    preparedRows = [];
+    confirmButton.disabled = true;
+    previewBox.replaceChildren();
+
+    if (!await checkAdmin()) {
+      showMessage(uploadStatus, "Please log in with the authorised School Admin account.", true);
+      return;
+    }
+
+    const file = el("libraryExcelFile").files[0];
+
+    if (!file) {
+      showMessage(uploadStatus, "Please select an Excel file first.", true);
+      return;
+    }
+
+    if (!window.XLSX) {
+      showMessage(uploadStatus, "Excel reader could not load. Refresh the page and try again.", true);
+      return;
+    }
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: "array" });
+
+      const sheet = workbook.Sheets["Library Catalogue"] ||
+        workbook.Sheets[workbook.SheetNames[0]];
+
+      const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+
+      if (!rawRows.length) {
+        showMessage(uploadStatus, "No book records found in this worksheet.", true);
+        return;
+      }
+
+      preparedRows = rawRows.map(makeBook);
+
+      const errors = [];
+      const seen = new Set();
+
+      preparedRows.forEach((book, index) => {
+        const rowNumber = index + 2;
+
+        if (!book.book_id) {
+          errors.push("Row " + rowNumber + ": Book ID is missing.");
+        } else if (seen.has(book.book_id)) {
+          errors.push("Row " + rowNumber + ": Duplicate Book ID " + book.book_id);
+        } else {
+          seen.add(book.book_id);
+        }
+
+        if (book.quantity !== null &&
+            (!Number.isInteger(book.quantity) || book.quantity < 0)) {
+          errors.push("Row " + rowNumber + ": Quantity must be a non-negative whole number.");
+        }
+      });
+
+      const table = document.createElement("table");
+      table.style.width = "100%";
+      table.style.borderCollapse = "collapse";
+
+      const headings = [
+        "Book ID", "Odia Title", "English Title",
+        "Author", "Category", "Quantity", "Condition"
+      ];
+
+      const header = document.createElement("tr");
+
+      headings.forEach(name => {
+        const th = document.createElement("th");
+        th.textContent = name;
+        th.style.border = "1px solid #ccc";
+        th.style.padding = "6px";
+        header.appendChild(th);
+      });
+
+      table.appendChild(header);
+
+      preparedRows.forEach(book => {
+        const tr = document.createElement("tr");
+
+        [
+          book.book_id,
+          book.title_odia,
+          book.title_english,
+          book.author,
+          book.main_category,
+          book.quantity,
+          book.condition
+        ].forEach(value => {
+          const td = document.createElement("td");
+          td.textContent = value === null ? "" : String(value);
+          td.style.border = "1px solid #ccc";
+          td.style.padding = "6px";
+          tr.appendChild(td);
+        });
+
+        table.appendChild(tr);
+      });
+
+      const scrollBox = document.createElement("div");
+      scrollBox.style.maxHeight = "400px";
+      scrollBox.style.overflow = "auto";
+      scrollBox.appendChild(table);
+      previewBox.appendChild(scrollBox);
+
+      if (errors.length) {
+        showMessage(
+          uploadStatus,
+          "Validation failed: " + errors.length + " problem(s). First issue: " + errors[0],
+          true
+        );
+        return;
+      }
+
+      validPreview = true;
+      confirmButton.disabled = false;
+
+      showMessage(
+        uploadStatus,
+        "Preview successful: " + preparedRows.length +
+        " records checked. No duplicate IDs or invalid quantities found. Review before confirming."
+      );
+
+    } catch (error) {
+      showMessage(uploadStatus, "Excel reading error: " + error.message, true);
+    }
+  });
+
+  // CONFIRM AND IMPORT
+  confirmButton.addEventListener("click", async function () {
+
+    if (!validPreview || !preparedRows.length) {
+      showMessage(uploadStatus, "Please preview and validate the Excel file first.", true);
+      return;
+    }
+
+    if (!await checkAdmin()) {
+      showMessage(uploadStatus, "Admin authorisation failed. Please log in again.", true);
+      return;
+    }
+
+    if (!confirm(
+      "You are about to import " + preparedRows.length +
+      " book records into the Library Catalogue. Existing matching Book IDs will be updated. Continue?"
+    )) return;
+
+    confirmButton.disabled = true;
+    showMessage(uploadStatus, "Uploading book records. Please wait...");
+
+    try {
+      const { error } = await client
+        .from("library_books")
+        .upsert(preparedRows, { onConflict: "book_id" });
+
+      if (error) throw error;
+
+      showMessage(
+        uploadStatus,
+        "Successfully imported " + preparedRows.length +
+        " records. Existing matching Book IDs were updated; other records were preserved."
+      );
+
+      validPreview = false;
+
+    } catch (error) {
+      showMessage(uploadStatus, "Upload failed: " + error.message, true);
+      confirmButton.disabled = false;
+    }
+  });
+
+  // RESTORE AN EXISTING AUTHORISED SESSION
+  checkAdmin();
+
+});
+
