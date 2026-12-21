@@ -870,8 +870,9 @@ document.addEventListener("DOMContentLoaded", function () {
         year: "Class X",
         source: "KGKHS Digital Library",
         url: "https://kgkhs1992-bld.github.io/class-x-sle-english-question-bank.pdf"
-      }
+          }
     ]
+  };
 
   const openDigitalButtons =
     document.querySelectorAll(".open-digital-card");
