@@ -874,6 +874,49 @@ document.addEventListener("DOMContentLoaded", function () {
            source: "KGKHS Digital Library",
            url: "https://kgkhs1992-bld.github.io/class-x-sle-english-question-bank.pdf"
          }
+         
+         ,
+         {
+           title: "Class X – Mathematics Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Model Question Set",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/Mathematics.pdf"
+         },
+         {
+           title: "Class X – General Science Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Model Question Set",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/General_Science.pdf"
+         },
+         {
+           title: "Class X – Social Science Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Model Question Set",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/Social_Science.pdf"
+         },
+         {
+           title: "Class X – Third Language Hindi Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Model Question Set",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/Third_Language_Hindi.pdf"
+         },
+         {
+           title: "Class X – Third Language Sanskrit Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Model Question Set",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/Third_Language_Sanskrit.pdf"
+         }
+
        ]
      },
 
