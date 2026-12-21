@@ -854,7 +854,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
        ],
 
-    "Question Banks": [
+     "Question Banks": [
       {
         title: "Class X – MIL Odia Question Bank",
         author: "KGKHS Beldandia",
@@ -862,9 +862,16 @@ document.addEventListener("DOMContentLoaded", function () {
         year: "Class X",
         source: "KGKHS Digital Library",
         url: "https://kgkhs1992-bld.github.io/class-x-mil-odia-question-bank.pdf"
+      },
+      {
+        title: "Class X – Second Language English (SLE) Question Bank",
+        author: "KGKHS Beldandia",
+        type: "Objective, Short and Long Questions",
+        year: "Class X",
+        source: "KGKHS Digital Library",
+        url: "https://kgkhs1992-bld.github.io/class-x-sle-english-question-bank.pdf"
       }
     ]
-  };
 
   const openDigitalButtons =
     document.querySelectorAll(".open-digital-card");
