@@ -20,9 +20,77 @@
     </div>
   </div>
   <a class="home-link" href="index.html">← School Home</a>
+  <button id="libraryAdminToggle" class="home-link" type="button">
+  Library Admin
+</button>
 </header>
 
 <main>
+  
+<!-- LIBRARY ADMIN PANEL -->
+<section id="libraryAdminPanel" hidden>
+
+  <h2>Library Admin Login</h2>
+  <p>Sign in using your existing School Admin ID and password.</p>
+
+  <div id="libraryAdminLogin">
+    <label for="libraryAdminEmail">Admin Email / ID</label>
+    <input
+      type="email"
+      id="libraryAdminEmail"
+      placeholder="Enter your existing Admin email"
+      autocomplete="username"
+    >
+
+    <label for="libraryAdminPassword">Admin Password</label>
+    <input
+      type="password"
+      id="libraryAdminPassword"
+      placeholder="Enter your existing Admin password"
+      autocomplete="current-password"
+    >
+
+    <button id="libraryAdminLoginButton" type="button">
+      Login
+    </button>
+
+    <p id="libraryAdminLoginStatus" role="status"></p>
+  </div>
+
+  <div id="libraryAdminWorkspace" hidden>
+    <p>Signed in as: <span id="libraryAdminSignedInAs"></span></p>
+
+    <button id="libraryAdminLogoutButton" type="button">
+      Logout
+    </button>
+
+    <hr>
+
+    <h3>Upload Library Catalogue</h3>
+    <p>Select the Excel catalogue file to preview and validate.</p>
+
+    <input
+      type="file"
+      id="libraryExcelFile"
+      accept=".xlsx,.xls"
+    >
+
+    <button id="libraryPreviewButton" type="button">
+      Preview &amp; Validate
+    </button>
+
+    <div id="libraryExcelPreview"></div>
+
+    <button id="libraryConfirmButton" type="button" disabled>
+      Confirm Upload to Supabase
+    </button>
+
+    <p id="libraryAdminUploadStatus" role="status"></p>
+  </div>
+
+</section>
+<!-- END LIBRARY ADMIN PANEL -->
+
   <section class="hero">
     <p class="eyebrow">KNOWLEDGE • LEARNING • DISCOVERY</p>
     <h2>Welcome to Our Digital Library</h2>
@@ -206,7 +274,8 @@
   <p>ESTD. 1992</p>
   <a href="index.html">Return to School Website</a>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="elib-script.js"></script>
 </body>
 </html>
