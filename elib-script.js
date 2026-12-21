@@ -854,24 +854,29 @@ document.addEventListener("DOMContentLoaded", function () {
       }
        ],
 
-     "Question Banks": [
-      {
-        title: "Class X – MIL Odia Question Bank",
-        author: "KGKHS Beldandia",
-        type: "Short and Long Questions",
-        year: "Class X",
-        source: "KGKHS Digital Library",
-        url: "https://kgkhs1992-bld.github.io/class-x-mil-odia-question-bank.pdf"
-      },
-      {
-        title: "Class X – Second Language English (SLE) Question Bank",
-        author: "KGKHS Beldandia",
-        type: "Objective, Short and Long Questions",
-        year: "Class X",
-        source: "KGKHS Digital Library",
-        url: "https://kgkhs1992-bld.github.io/class-x-sle-english-question-bank.pdf"
-          }
-   ],
+     "Question Banks": {
+       "Class VIII": [],
+       "Class IX": [],
+       "Class X": [
+         {
+           title: "Class X – MIL Odia Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Short and Long Questions",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/class-x-mil-odia-question-bank.pdf"
+         },
+         {
+           title: "Class X – Second Language English (SLE) Question Bank",
+           author: "KGKHS Beldandia",
+           type: "Objective, Short and Long Questions",
+           year: "Class X",
+           source: "KGKHS Digital Library",
+           url: "https://kgkhs1992-bld.github.io/class-x-sle-english-question-bank.pdf"
+         }
+       ]
+     },
+
         "English Books": {
       "Class VIII": [
         {
@@ -916,13 +921,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       button.classList.add("active");
 
-      if (selectedCategory === "English Books") {
-
-        const classes = openDigitalResources["English Books"];
-
-        openDigitalMessage.textContent =
-          "Select your class to explore English books.";
-
+    if (selectedCategory === "English Books" || selectedCategory === "Question Banks") {
+      const classes = openDigitalResources[selectedCategory];
+     openDigitalMessage.textContent =
+  "Select your class to explore available resources.";
         Object.keys(classes).forEach(function (className) {
 
           const card = document.createElement("article");
@@ -932,25 +934,22 @@ document.addEventListener("DOMContentLoaded", function () {
           title.textContent = className;
 
           const description = document.createElement("p");
-          description.textContent = "Explore English resources.";
-
+         description.textContent = "Explore class resources.";
           card.appendChild(title);
           card.appendChild(description);
 
           card.addEventListener("click", function () {
 
-            openDigitalTitle.textContent =
-              "English Books – " + className;
-
+          openDigitalTitle.textContent =
+  selectedCategory + " – " + className;
             openDigitalBookGrid.innerHTML = "";
 
             const books = classes[className];
 
             openDigitalMessage.textContent =
               books.length
-                ? "Available English reading resources."
-                : "New resources will be added to this class soon.";
-
+                ?"Available resources."
+             :  "New resources will be added to this class soon."
             books.forEach(function (book) {
 
               const bookCard = document.createElement("article");
