@@ -871,7 +871,21 @@ document.addEventListener("DOMContentLoaded", function () {
         source: "KGKHS Digital Library",
         url: "https://kgkhs1992-bld.github.io/class-x-sle-english-question-bank.pdf"
           }
-    ]
+   ],
+        "English Books": {
+      "Class VIII": [
+        {
+          title: "Feathered Friend – English VIII",
+          author: "KGKHS Beldandia",
+          type: "Odia Translation & Vocabulary Guide",
+          year: "Class VIII",
+          source: "KGKHS Digital Library",
+          url: "https://kgkhs1992-bld.github.io/Feathered_Friend_English_VIII.pdf"
+        }
+      ],
+      "Class IX": [],
+      "Class X": []
+    }
   };
 
   const openDigitalButtons =
@@ -886,15 +900,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const openDigitalBookGrid =
     document.getElementById("openDigitalBookGrid");
 
+  
   openDigitalButtons.forEach(function (button) {
 
     button.addEventListener("click", function () {
 
       const selectedCategory = button.dataset.openCategory;
-      const resources = openDigitalResources[selectedCategory] || [];
 
       openDigitalTitle.textContent = selectedCategory;
-
       openDigitalBookGrid.innerHTML = "";
 
       openDigitalButtons.forEach(function (item) {
@@ -902,6 +915,86 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       button.classList.add("active");
+
+      if (selectedCategory === "English Books") {
+
+        const classes = openDigitalResources["English Books"];
+
+        openDigitalMessage.textContent =
+          "Select your class to explore English books.";
+
+        Object.keys(classes).forEach(function (className) {
+
+          const card = document.createElement("article");
+          card.className = "open-digital-resource-card";
+
+          const title = document.createElement("h4");
+          title.textContent = className;
+
+          const description = document.createElement("p");
+          description.textContent = "Explore English resources.";
+
+          card.appendChild(title);
+          card.appendChild(description);
+
+          card.addEventListener("click", function () {
+
+            openDigitalTitle.textContent =
+              "English Books – " + className;
+
+            openDigitalBookGrid.innerHTML = "";
+
+            const books = classes[className];
+
+            openDigitalMessage.textContent =
+              books.length
+                ? "Available English reading resources."
+                : "New resources will be added to this class soon.";
+
+            books.forEach(function (book) {
+
+              const bookCard = document.createElement("article");
+              bookCard.className = "open-digital-resource-card";
+
+              const heading = document.createElement("h4");
+              heading.textContent = book.title;
+
+              const author = document.createElement("p");
+              author.textContent = "Author: " + book.author;
+
+              const type = document.createElement("p");
+              type.textContent = book.type;
+
+              const source = document.createElement("p");
+              source.textContent = "Source: " + book.source;
+
+              const link = document.createElement("a");
+              link.href = book.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.className = "pdf-link";
+              link.textContent = "Open / Read Book";
+
+              bookCard.appendChild(heading);
+              bookCard.appendChild(author);
+              bookCard.appendChild(type);
+              bookCard.appendChild(source);
+              bookCard.appendChild(link);
+
+              openDigitalBookGrid.appendChild(bookCard);
+
+            });
+
+          });
+
+          openDigitalBookGrid.appendChild(card);
+
+        });
+
+        return;
+      }
+
+      const resources = openDigitalResources[selectedCategory] || [];
 
       if (resources.length === 0) {
         openDigitalMessage.textContent =
