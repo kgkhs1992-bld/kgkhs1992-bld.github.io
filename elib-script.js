@@ -1203,7 +1203,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // END KGKHS OPEN DIGITAL BOOKS
 
 
+ loadSupabaseLibrary().then(function () {
   showHome();
+}).catch(function (error) {
+  console.error("Library startup error:", error);
+  showHome();
+});
 
 });
 
