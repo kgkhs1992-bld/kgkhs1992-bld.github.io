@@ -423,6 +423,114 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
+  // LOAD PUBLIC LIBRARY BOOKS FROM SUPABASE
+  async function loadSupabaseLibrary() {
+    const SUPABASE_URL = "https://tpnsjuajpsrclzbyqldt.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_BJJsT6hN4F1wHIrncc-mFw_YaAvaPZx";
+
+    try {
+      const publicClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        }
+      );
+
+      const { data, error } = await publicClient
+        .from("library_books")
+        .select("*")
+        .order("book_id", { ascending: true });
+
+      if (error) throw error;
+      if (!data || data.length === 0) return false;
+
+      const biography = libraryData.find(
+        item => item.name === "Biography"
+      );
+
+      const targetCategories = [
+        "Odia Literature",
+        "Reference Books",
+        "Science",
+        "Biography"
+      ];
+
+      targetCategories.forEach(name => {
+        const category = libraryData.find(
+          item => item.name === name
+        );
+
+        if (category) {
+          category.subcategories = [];
+          category.books = {};
+        }
+      });
+
+      data.forEach(row => {
+        const originalCategory = String(
+          row.main_category || ""
+        ).trim();
+
+        const categoryName = originalCategory
+          .toLowerCase()
+          .startsWith("biography")
+          ? "Biography"
+          : originalCategory;
+
+        let category = libraryData.find(
+          item => item.name === categoryName
+        );
+
+        if (!category && biography &&
+            categoryName.toLowerCase().startsWith("biography")) {
+          category = biography;
+        }
+
+        if (!category) return;
+
+        const subcategory =
+          row.subcategory || "Unclassified";
+
+        if (!category.books[subcategory]) {
+          category.books[subcategory] = [];
+          category.subcategories.push(subcategory);
+        }
+
+        category.books[subcategory].push({
+          bookId: row.book_id,
+          title: row.title_odia || row.title_english || "Untitled",
+          englishTitle: row.title_english || "",
+          author: row.author || "",
+          publisher: row.publisher || "",
+          edition: row.edition_year_price || row.edition || "",
+          price: row.price === null ? "" : "₹" + row.price,
+          numberOfBooks: row.quantity,
+          condition: row.condition || "",
+          notes: row.notes || "",
+          pdf: row.pdf_url || "",
+          cover: row.cover_url || ""
+        });
+      });
+
+      console.log(
+        "Supabase Library loaded:",
+        data.length,
+        "records"
+      );
+
+      return true;
+
+    } catch (error) {
+      console.error("Supabase Library loading failed:", error);
+      return false;
+    }
+  }
+
   function showHome() {
 
     currentLevel = "home";
