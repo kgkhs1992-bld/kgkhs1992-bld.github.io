@@ -1225,69 +1225,90 @@ document.addEventListener("DOMContentLoaded", function () {
     return result === "" ? null : result;
   }
 
-  function makeBook(row) {
-    const combined = clean(getValue(row, [
-      "Edition / Year / Price",
-      "Edition Year Price",
-      "Edition"
-    ]));
+ 
+function makeBook(row) {
+  const combined = clean(getValue(row, [
+    "Edition / Year / Price",
+    "Edition Year Price",
+    "Edition"
+  ]));
 
-    const quantityRaw = clean(getValue(row, [
-      "NUMBER OF BOOKS",
-      "Number of Books",
-      "Quantity"
-    ]));
+  const quantityRaw = clean(getValue(row, [
+    "NUMBER OF BOOKS",
+    "Number of Books",
+    "Quantity"
+  ]));
 
-    let quantity = null;
-    if (quantityRaw !== null) {
-      quantity = Number(quantityRaw);
-    }
+  const explicitPdf = clean(getValue(row, [
+    "PDF URL",
+    "PDF Link",
+    "Digital Link"
+  ]));
 
-    return {
-      book_id: clean(getValue(row, ["Book ID", "Book_ID", "ID"])),
-      title_odia: clean(getValue(row, [
-        "Title (Odia / Original)",
-        "Title Odia Original",
-        "Odia Title",
-        "Title"
-      ])),
-      title_english: clean(getValue(row, [
-        "English / Alternate Title",
-        "English Title",
-        "Alternate Title"
-      ])),
-      author: clean(getValue(row, [
-        "Author / Translator",
-        "Author",
-        "Translator"
-      ])),
-      publisher: clean(getValue(row, ["Publisher"])),
-      edition: combined,
-      edition_year_price: combined,
-      main_category: clean(getValue(row, [
-        "Main Category",
-        "Category"
-      ])),
-      subcategory: clean(getValue(row, [
-        "Subcategory",
-        "Sub Category"
-      ])),
-      price: null,
-      quantity: quantity,
-      condition: clean(getValue(row, [
-        "CONDITION OF THE BOOK",
-        "Condition of Book",
-        "Condition"
-      ])),
-      cover_url: null,
-      pdf_url: null,
-      notes: clean(getValue(row, [
-        "Notes / Verification",
-        "Notes",
-        "Verification"
-      ]))
-    };
+  const pdfMatch = combined
+    ? combined.match(/https?:\/\/[^\s]+/i)
+    : null;
+
+  const pdfUrl = explicitPdf || (pdfMatch ? pdfMatch[0] : null);
+
+  const priceMatch = combined
+    ? combined.match(/(?:₹|Rs\.?)\s*([\d,]+(?:\.\d{1,2})?)/i)
+    : null;
+
+  const price = priceMatch
+    ? Number(priceMatch[1].replace(/,/g, ""))
+    : null;
+
+  let quantity = null;
+  if (quantityRaw !== null) {
+    quantity = Number(quantityRaw);
   }
+
+  return {
+    book_id: clean(getValue(row, ["Book ID", "Book_ID", "ID"])),
+    title_odia: clean(getValue(row, [
+      "Title (Odia / Original)",
+      "Title Odia Original",
+      "Odia Title",
+      "Title"
+    ])),
+    title_english: clean(getValue(row, [
+      "English / Alternate Title",
+      "English Title",
+      "Alternate Title"
+    ])),
+    author: clean(getValue(row, [
+      "Author / Translator",
+      "Author",
+      "Translator"
+    ])),
+    publisher: clean(getValue(row, ["Publisher"])),
+    edition: combined,
+    edition_year_price: combined,
+    main_category: clean(getValue(row, [
+      "Main Category",
+      "Category"
+    ])),
+    subcategory: clean(getValue(row, [
+      "Subcategory",
+      "Sub Category"
+    ])),
+    price: price,
+    quantity: quantity,
+    condition: clean(getValue(row, [
+      "CONDITION OF THE BOOK",
+      "Condition of Book",
+      "Condition"
+    ])),
+    cover_url: null,
+    pdf_url: pdfUrl,
+    notes: clean(getValue(row, [
+      "Notes / Verification",
+      "Notes",
+      "Verification"
+    ]))
+  };
+}
 
   // READ AND PREVIEW EXCEL
   el("libraryPreviewButton").addEventListener("click", async function () {
