@@ -852,6 +852,17 @@ document.addEventListener("DOMContentLoaded", function () {
         source: "Odiapedia",
         url: "https://odiapedia.com/library/odianka-kandana-1936"
       }
+       ],
+
+    "Question Banks": [
+      {
+        title: "Class X – MIL Odia Question Bank",
+        author: "KGKHS Beldandia",
+        type: "Short and Long Questions",
+        year: "Class X",
+        source: "KGKHS Digital Library",
+        url: "https://kgkhs1992-bld.github.io/class-x-mil-odia-question-bank.pdf"
+      }
     ]
   };
 
