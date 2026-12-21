@@ -412,6 +412,13 @@ document.addEventListener("DOMContentLoaded", function () {
         "Reports",
         "Miscellaneous"
       ],
+          books: {}
+    },
+    {
+      name: "Biography",
+      icon: "👤",
+      cover: "history-cover",
+      subcategories: [],
       books: {}
     }
   ];
