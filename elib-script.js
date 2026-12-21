@@ -1375,9 +1375,20 @@ function makeBook(row) {
       table.style.width = "100%";
       table.style.borderCollapse = "collapse";
 
+     
       const headings = [
-        "Book ID", "Odia Title", "English Title",
-        "Author", "Category", "Quantity", "Condition"
+        "Book ID",
+        "Odia Title",
+        "Condition",
+        "Quantity",
+        "English Title",
+        "Author / Translator",
+        "Main Category",
+        "Subcategory",
+        "Publisher",
+        "Edition / Year / Price",
+        "PDF URL",
+        "Notes / Verification"
       ];
 
       const header = document.createElement("tr");
@@ -1386,7 +1397,8 @@ function makeBook(row) {
         const th = document.createElement("th");
         th.textContent = name;
         th.style.border = "1px solid #ccc";
-        th.style.padding = "6px";
+        th.style.padding = "8px";
+        th.style.whiteSpace = "nowrap";
         header.appendChild(th);
       });
 
@@ -1398,16 +1410,22 @@ function makeBook(row) {
         [
           book.book_id,
           book.title_odia,
+          book.condition,
+          book.quantity,
           book.title_english,
           book.author,
           book.main_category,
-          book.quantity,
-          book.condition
+          book.subcategory,
+          book.publisher,
+          book.edition_year_price,
+          book.pdf_url,
+          book.notes
         ].forEach(value => {
           const td = document.createElement("td");
           td.textContent = value === null ? "" : String(value);
           td.style.border = "1px solid #ccc";
-          td.style.padding = "6px";
+          td.style.padding = "8px";
+          td.style.minWidth = "120px";
           tr.appendChild(td);
         });
 
