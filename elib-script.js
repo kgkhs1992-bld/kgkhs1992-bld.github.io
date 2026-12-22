@@ -1035,20 +1035,63 @@ document.addEventListener("DOMContentLoaded", function () {
        ]
      },
 
-        "English Books": {
-      "Class VIII": [
-        {
-          title: "Feathered Friend – English VIII",
-          author: "KGKHS Beldandia",
-          type: "Odia Translation & Vocabulary Guide",
-          year: "Class VIII",
-          source: "KGKHS Digital Library",
-          url: "https://kgkhs1992-bld.github.io/Feathered_Friend_English_VIII.pdf"
-        }
-      ],
-      "Class IX": [],
-      "Class X": []
+    
+"English Books": {
+  "Class VIII": [
+    {
+      title: "Feathered Friend – English VIII",
+      author: "KGKHS Beldandia",
+      type: "Odia Translation & Vocabulary Guide",
+      year: "Class VIII",
+      source: "KGKHS Digital Library",
+      url: "https://kgkhs1992-bld.github.io/Feathered_Friend_English_VIII.pdf"
+    },
+    {
+      title: "Stories by English Authors: England",
+      author: "Charles Reade and others",
+      type: "Supplementary Short Stories",
+      year: "Class VIII",
+      source: "Project Gutenberg",
+      url: "https://www.gutenberg.org/ebooks/6039"
+    },
+    {
+      title: "Three Hundred Aesop's Fables",
+      author: "Aesop (Translated by George Fyler Townsend)",
+      type: "Fables and Moral Stories",
+      year: "Class VIII",
+      source: "Project Gutenberg",
+      url: "https://www.gutenberg.org/ebooks/21"
     }
+  ],
+  "Class IX": [
+    {
+      title: "Short Stories for High Schools",
+      author: "Rosa Mary Redding Mikels",
+      type: "Supplementary Short Stories",
+      year: "Class IX",
+      source: "Project Gutenberg",
+      url: "https://www.gutenberg.org/ebooks/50543"
+    },
+    {
+      title: "A Book of English Prose",
+      author: "Percy Lubbock",
+      type: "English Prose Reader",
+      year: "Class IX",
+      source: "Project Gutenberg",
+      url: "https://www.gutenberg.org/ebooks/19811"
+    }
+  ],
+  "Class X": [
+    {
+      title: "A Collection of Short-Stories",
+      author: "L. A. Pittenger (Editor)",
+      type: "Supplementary Short Stories",
+      year: "Class X",
+      source: "Project Gutenberg",
+      url: "https://www.gutenberg.org/ebooks/12732"
+    }
+  ]
+}
   };
 
   const openDigitalButtons =
