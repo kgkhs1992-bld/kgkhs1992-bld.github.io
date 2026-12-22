@@ -448,7 +448,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (error) throw error;
       if (!data || data.length === 0) return false;
+      // UPDATE LIVE CATEGORY BOOK COUNTS
+      const categoryCounts = {};
 
+      data.forEach(function (row) {
+        const raw = String(row.main_category || "")
+          .trim()
+          .toLowerCase();
+
+        let categoryName = raw;
+
+        if (raw.includes("biography")) {
+          categoryName = "Biography";
+        } else if (raw.includes("odiya") || raw.includes("odia")) {
+          categoryName = "Odia Literature";
+        } else if (raw === "other" || raw.startsWith("other ")) {
+          categoryName = "Others";
+        }
+
+        categoryCounts[categoryName] =
+          (categoryCounts[categoryName] || 0) + 1;
+      });
+
+      categoryButtons.forEach(function (button) {
+        const categoryName = button.dataset.category;
+        let countElement = button.querySelector(".category-count");
+
+        if (!countElement) {
+          countElement = document.createElement("small");
+          countElement.className = "category-count";
+          button.appendChild(countElement);
+        }
+
+        const count = categoryName === "All Books"
+          ? data.length
+          : (categoryCounts[categoryName] || 0);
+
+        countElement.textContent = count + " Books";
+      });
       const biography = libraryData.find(
         item => item.name === "Biography"
       );
