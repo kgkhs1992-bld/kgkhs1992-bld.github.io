@@ -1090,8 +1090,19 @@ document.addEventListener("DOMContentLoaded", function () {
       source: "Project Gutenberg",
       url: "https://www.gutenberg.org/ebooks/12732"
     }
-  ]
-}
+      ]
+    },
+
+    "Patrika / Magazines": [
+      {
+        title: "ଅବିସ୍ମରଣୀୟ ଅଭିଯାତ୍ରୀ",
+        author: "Karua Gadadhar Kar High School, Beldandia",
+        type: "School Commemorative Magazine – Odia and English",
+        year: "2026",
+        source: "KGKHS Digital Library",
+        url: "https://kgkhs1992-bld.github.io/Digital-Magazines/Abismaraniya%20Abhijatri-.pdf"
+      }
+    ]
   };
 
   const openDigitalButtons =
