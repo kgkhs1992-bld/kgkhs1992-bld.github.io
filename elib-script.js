@@ -1267,9 +1267,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
 // =====================================================
-// KGKHS LIBRARY ADMIN - EXCEL CATALOGUE UPLOAD
-// Uses the existing authorised School Admin account
+// KGKHS LIBRARY ADMIN - SAFE CATALOGUE MANAGEMENT
+// Excel Import + Search + Edit + History + Restore
 // =====================================================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -1296,18 +1297,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let preparedRows = [];
   let validPreview = false;
+  let selectedBook = null;
 
-  if (!panel || !toggle) return;
+  if (!panel || !toggle || !loginBox || !workspace) return;
 
-  function showMessage(element, message, isError = false) {
-    element.textContent = message;
-    element.style.color = isError ? "#b00020" : "#176b35";
+  function message(element, text, error = false) {
+    if (!element) return;
+    element.textContent = text;
+    element.style.color = error ? "#b00020" : "#176b35";
+  }
+
+  function makeElement(tag, text = "") {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+
+  function addField(parent, labelText, id, value = "") {
+    const label = makeElement("label", labelText);
+    label.style.display = "block";
+    label.style.marginTop = "8px";
+
+    const input = document.createElement("input");
+    input.id = id;
+    input.value = value ?? "";
+    input.style.width = "100%";
+    input.style.padding = "9px";
+    input.style.boxSizing = "border-box";
+
+    label.appendChild(input);
+    parent.appendChild(label);
+    return input;
   }
 
   function showWorkspace(user) {
     loginBox.hidden = true;
     workspace.hidden = false;
-    el("libraryAdminSignedInAs").textContent = user.email || "Authorised Admin";
+
+    const signedIn = el("libraryAdminSignedInAs");
+    if (signedIn) {
+      signedIn.textContent = user.email || "Authorised Admin";
+    }
+
+    createManagementTools();
   }
 
   async function checkAdmin() {
@@ -1329,52 +1361,58 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!panel.hidden) {
       await checkAdmin();
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
   });
 
-  // EXISTING SCHOOL ADMIN LOGIN
+  // ADMIN LOGIN
   el("libraryAdminLoginButton").addEventListener("click", async function () {
     const email = el("libraryAdminEmail").value.trim();
     const password = el("libraryAdminPassword").value;
 
     if (!email || !password) {
-      showMessage(loginStatus, "Enter your existing Admin email and password.", true);
+      message(loginStatus, "Enter Admin email and password.", true);
       return;
     }
 
-    showMessage(loginStatus, "Checking Admin credentials...");
+    message(loginStatus, "Checking Admin credentials...");
 
     const { data, error } = await client.auth.signInWithPassword({
-      email: email,
-      password: password
+      email,
+      password
     });
 
     if (error) {
-      showMessage(loginStatus, error.message, true);
+      message(loginStatus, error.message, true);
       return;
     }
 
     if (!data.user || data.user.id !== ADMIN_UID) {
       await client.auth.signOut();
-      showMessage(loginStatus, "This account is not authorised as School Admin.", true);
+      message(loginStatus, "This account is not authorised.", true);
       return;
     }
 
-    showMessage(loginStatus, "Admin login successful.");
+    message(loginStatus, "Admin login successful.");
     showWorkspace(data.user);
   });
 
   // LOGOUT
   el("libraryAdminLogoutButton").addEventListener("click", async function () {
     await client.auth.signOut();
+
     loginBox.hidden = false;
     workspace.hidden = true;
     preparedRows = [];
     validPreview = false;
-    confirmButton.disabled = true;
-    previewBox.replaceChildren();
-    showMessage(loginStatus, "You have logged out.");
+
+    if (confirmButton) confirmButton.disabled = true;
+    if (previewBox) previewBox.replaceChildren();
+
+    message(loginStatus, "You have logged out.");
   });
 
   function normalise(value) {
@@ -1385,11 +1423,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function getValue(row, aliases) {
     const keys = Object.keys(row);
+
     for (const alias of aliases) {
       const target = normalise(alias);
       const found = keys.find(key => normalise(key) === target);
+
       if (found !== undefined) return row[found];
     }
+
     return "";
   }
 
@@ -1399,113 +1440,105 @@ document.addEventListener("DOMContentLoaded", function () {
     return result === "" ? null : result;
   }
 
- 
-function makeBook(row) {
-  const combined = clean(getValue(row, [
-    "Edition / Year / Price",
-    "Edition Year Price",
-    "Edition"
-  ]));
+  function makeBook(row) {
+    const combined = clean(getValue(row, [
+      "Edition / Year / Price",
+      "Edition Year Price",
+      "Edition"
+    ]));
 
-  const quantityRaw = clean(getValue(row, [
-    "NUMBER OF BOOKS",
-    "Number of Books",
-    "Quantity"
-  ]));
+    const quantityRaw = clean(getValue(row, [
+      "NUMBER OF BOOKS",
+      "Number of Books",
+      "Quantity"
+    ]));
 
-  const explicitPdf = clean(getValue(row, [
-    "PDF URL",
-    "PDF Link",
-    "Digital Link"
-  ]));
+    const explicitPdf = clean(getValue(row, [
+      "PDF URL",
+      "PDF Link",
+      "Digital Link"
+    ]));
 
-  const pdfMatch = combined
-    ? combined.match(/https?:\/\/[^\s]+/i)
-    : null;
+    const pdfMatch = combined
+      ? combined.match(/https?:\/\/[^\s]+/i)
+      : null;
 
-  const pdfUrl = explicitPdf || (pdfMatch ? pdfMatch[0] : null);
+    const priceMatch = combined
+      ? combined.match(/(?:₹|Rs\.?)\s*([\d,]+(?:\.\d{1,2})?)/i)
+      : null;
 
-  const priceMatch = combined
-    ? combined.match(/(?:₹|Rs\.?)\s*([\d,]+(?:\.\d{1,2})?)/i)
-    : null;
+    const quantity = quantityRaw === null
+      ? null
+      : Number(quantityRaw);
 
-  const price = priceMatch
-    ? Number(priceMatch[1].replace(/,/g, ""))
-    : null;
-
-  let quantity = null;
-  if (quantityRaw !== null) {
-    quantity = Number(quantityRaw);
+    return {
+      book_id: clean(getValue(row, ["Book ID", "Book_ID", "ID"])),
+      title_odia: clean(getValue(row, [
+        "Title (Odia / Original)",
+        "Title Odia Original",
+        "Odia Title",
+        "Title"
+      ])),
+      title_english: clean(getValue(row, [
+        "English / Alternate Title",
+        "English Title",
+        "Alternate Title"
+      ])),
+      author: clean(getValue(row, [
+        "Author / Translator",
+        "Author",
+        "Translator"
+      ])),
+      publisher: clean(getValue(row, ["Publisher"])),
+      edition: combined,
+      edition_year_price: combined,
+      main_category: clean(getValue(row, [
+        "Main Category",
+        "Category"
+      ])),
+      subcategory: clean(getValue(row, [
+        "Subcategory",
+        "Sub Category"
+      ])),
+      price: priceMatch
+        ? Number(priceMatch[1].replace(/,/g, ""))
+        : null,
+      quantity,
+      condition: clean(getValue(row, [
+        "CONDITION OF THE BOOK",
+        "Condition of Book",
+        "Condition"
+      ])),
+      pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
+      notes: clean(getValue(row, [
+        "Notes / Verification",
+        "Notes",
+        "Verification"
+      ]))
+    };
   }
 
-  return {
-    book_id: clean(getValue(row, ["Book ID", "Book_ID", "ID"])),
-    title_odia: clean(getValue(row, [
-      "Title (Odia / Original)",
-      "Title Odia Original",
-      "Odia Title",
-      "Title"
-    ])),
-    title_english: clean(getValue(row, [
-      "English / Alternate Title",
-      "English Title",
-      "Alternate Title"
-    ])),
-    author: clean(getValue(row, [
-      "Author / Translator",
-      "Author",
-      "Translator"
-    ])),
-    publisher: clean(getValue(row, ["Publisher"])),
-    edition: combined,
-    edition_year_price: combined,
-    main_category: clean(getValue(row, [
-      "Main Category",
-      "Category"
-    ])),
-    subcategory: clean(getValue(row, [
-      "Subcategory",
-      "Sub Category"
-    ])),
-    price: price,
-    quantity: quantity,
-    condition: clean(getValue(row, [
-      "CONDITION OF THE BOOK",
-      "Condition of Book",
-      "Condition"
-    ])),
-    cover_url: null,
-    pdf_url: pdfUrl,
-    notes: clean(getValue(row, [
-      "Notes / Verification",
-      "Notes",
-      "Verification"
-    ]))
-  };
-}
-
-  // READ AND PREVIEW EXCEL
+  // EXCEL PREVIEW
   el("libraryPreviewButton").addEventListener("click", async function () {
-
     validPreview = false;
     preparedRows = [];
     confirmButton.disabled = true;
     previewBox.replaceChildren();
 
     if (!await checkAdmin()) {
-      showMessage(uploadStatus, "Please log in with the authorised School Admin account.", true);
+      message(uploadStatus, "Please log in as authorised Admin.", true);
       return;
     }
 
     const file = el("libraryExcelFile").files[0];
 
     if (!file) {
-      showMessage(uploadStatus, "Please select an Excel file first.", true);
+      message(uploadStatus, "Please select an Excel file.", true);
       return;
     }
 
     if (!window.XLSX) {
-      showMessage(uploadStatus, "Excel reader could not load. Refresh the page and try again.", true);
+      message(uploadStatus, "Excel reader is unavailable. Refresh the page.", true);
       return;
     }
 
@@ -1516,10 +1549,12 @@ function makeBook(row) {
       const sheet = workbook.Sheets["Library Catalogue"] ||
         workbook.Sheets[workbook.SheetNames[0]];
 
-      const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+      const rawRows = XLSX.utils.sheet_to_json(sheet, {
+        defval: ""
+      });
 
       if (!rawRows.length) {
-        showMessage(uploadStatus, "No book records found in this worksheet.", true);
+        message(uploadStatus, "No book records found.", true);
         return;
       }
 
@@ -1534,14 +1569,19 @@ function makeBook(row) {
         if (!book.book_id) {
           errors.push("Row " + rowNumber + ": Book ID is missing.");
         } else if (seen.has(book.book_id)) {
-          errors.push("Row " + rowNumber + ": Duplicate Book ID " + book.book_id);
+          errors.push("Row " + rowNumber + ": Duplicate ID " + book.book_id);
         } else {
           seen.add(book.book_id);
         }
 
         if (book.quantity !== null &&
             (!Number.isInteger(book.quantity) || book.quantity < 0)) {
-          errors.push("Row " + rowNumber + ": Quantity must be a non-negative whole number.");
+          errors.push("Row " + rowNumber + ": Invalid quantity.");
+        }
+
+        if (book.price !== null &&
+            (!Number.isFinite(book.price) || book.price < 0)) {
+          errors.push("Row " + rowNumber + ": Invalid price.");
         }
       });
 
@@ -1549,30 +1589,17 @@ function makeBook(row) {
       table.style.width = "100%";
       table.style.borderCollapse = "collapse";
 
-     
       const headings = [
-        "Book ID",
-        "Odia Title",
-        "Condition",
-        "Quantity",
-        "English Title",
-        "Author / Translator",
-        "Main Category",
-        "Subcategory",
-        "Publisher",
-        "Edition / Year / Price",
-        "PDF URL",
-        "Notes / Verification"
+        "Book ID", "Odia Title", "English Title",
+        "Author", "Category", "Quantity", "PDF URL"
       ];
 
       const header = document.createElement("tr");
 
       headings.forEach(name => {
-        const th = document.createElement("th");
-        th.textContent = name;
+        const th = makeElement("th", name);
         th.style.border = "1px solid #ccc";
         th.style.padding = "8px";
-        th.style.whiteSpace = "nowrap";
         header.appendChild(th);
       });
 
@@ -1584,22 +1611,15 @@ function makeBook(row) {
         [
           book.book_id,
           book.title_odia,
-          book.condition,
-          book.quantity,
           book.title_english,
           book.author,
           book.main_category,
-          book.subcategory,
-          book.publisher,
-          book.edition_year_price,
-          book.pdf_url,
-          book.notes
+          book.quantity,
+          book.pdf_url
         ].forEach(value => {
-          const td = document.createElement("td");
-          td.textContent = value === null ? "" : String(value);
+          const td = makeElement("td", value === null ? "" : String(value));
           td.style.border = "1px solid #ccc";
           td.style.padding = "8px";
-          td.style.minWidth = "120px";
           tr.appendChild(td);
         });
 
@@ -1613,9 +1633,10 @@ function makeBook(row) {
       previewBox.appendChild(scrollBox);
 
       if (errors.length) {
-        showMessage(
+        message(
           uploadStatus,
-          "Validation failed: " + errors.length + " problem(s). First issue: " + errors[0],
+          "Validation failed: " + errors.length +
+          " issue(s). First issue: " + errors[0],
           true
         );
         return;
@@ -1624,60 +1645,385 @@ function makeBook(row) {
       validPreview = true;
       confirmButton.disabled = false;
 
-      showMessage(
+      message(
         uploadStatus,
         "Preview successful: " + preparedRows.length +
-        " records checked. No duplicate IDs or invalid quantities found. Review before confirming."
+        " records. No duplicate IDs or invalid values found."
       );
 
     } catch (error) {
-      showMessage(uploadStatus, "Excel reading error: " + error.message, true);
+      message(uploadStatus, "Excel reading error: " + error.message, true);
     }
   });
 
-  // CONFIRM AND IMPORT
+  // SAFE EXCEL IMPORT THROUGH SUPABASE FUNCTION
   confirmButton.addEventListener("click", async function () {
-
     if (!validPreview || !preparedRows.length) {
-      showMessage(uploadStatus, "Please preview and validate the Excel file first.", true);
+      message(uploadStatus, "Please preview the Excel file first.", true);
       return;
     }
 
     if (!await checkAdmin()) {
-      showMessage(uploadStatus, "Admin authorisation failed. Please log in again.", true);
+      message(uploadStatus, "Admin authorisation failed.", true);
       return;
     }
 
     if (!confirm(
-      "You are about to import " + preparedRows.length +
-      " book records into the Library Catalogue. Existing matching Book IDs will be updated. Continue?"
+      "Import " + preparedRows.length +
+      " records? Existing matching IDs will be updated safely."
     )) return;
 
     confirmButton.disabled = true;
-    showMessage(uploadStatus, "Uploading book records. Please wait...");
+    message(uploadStatus, "Importing records. Please wait...");
 
     try {
-      const { error } = await client
-        .from("library_books")
-        .upsert(preparedRows, { onConflict: "book_id" });
+      const file = el("libraryExcelFile").files[0];
+
+      const { data, error } = await client.rpc("library_import_books", {
+        p_file_name: file ? file.name : "Excel upload",
+        p_rows: preparedRows
+      });
 
       if (error) throw error;
 
-      showMessage(
+      message(
         uploadStatus,
-        "Successfully imported " + preparedRows.length +
-        " records. Existing matching Book IDs were updated; other records were preserved."
+        "Import completed. " + JSON.stringify(data)
       );
 
       validPreview = false;
+      preparedRows = [];
 
     } catch (error) {
-      showMessage(uploadStatus, "Upload failed: " + error.message, true);
+      message(uploadStatus, "Import failed: " + error.message, true);
       confirmButton.disabled = false;
     }
   });
 
-  // RESTORE AN EXISTING AUTHORISED SESSION
+  // DYNAMIC SEARCH, EDIT AND HISTORY WORKSPACE
+  function createManagementTools() {
+    if (el("librarySafeManagementTools")) return;
+
+    const area = document.createElement("section");
+    area.id = "librarySafeManagementTools";
+    area.style.marginTop = "25px";
+    area.style.padding = "15px";
+    area.style.border = "1px solid #ccc";
+    area.style.borderRadius = "10px";
+
+    area.appendChild(makeElement("h3", "Search and Edit Book Records"));
+
+    const search = addField(
+      area,
+      "Search by Book ID or title",
+      "safeLibrarySearch"
+    );
+
+    const searchButton = makeElement("button", "Search Books");
+    searchButton.type = "button";
+    area.appendChild(searchButton);
+
+    const results = document.createElement("div");
+    results.id = "safeLibraryResults";
+    area.appendChild(results);
+
+    const editArea = document.createElement("div");
+    editArea.id = "safeLibraryEditArea";
+    area.appendChild(editArea);
+
+    area.appendChild(makeElement("h3", "Book Change History"));
+
+    const historyArea = document.createElement("div");
+    historyArea.id = "safeLibraryHistory";
+    area.appendChild(historyArea);
+
+    const historyButton = makeElement("button", "Load Import History");
+    historyButton.type = "button";
+    area.appendChild(historyButton);
+
+    const importHistory = document.createElement("div");
+    importHistory.id = "safeLibraryImportHistory";
+    area.appendChild(importHistory);
+
+    workspace.appendChild(area);
+
+    searchButton.addEventListener("click", searchBooks);
+    historyButton.addEventListener("click", loadImportHistory);
+
+    search.addEventListener("keydown", event => {
+      if (event.key === "Enter") searchBooks();
+    });
+  }
+
+  async function searchBooks() {
+    if (!await checkAdmin()) return;
+
+    const term = el("safeLibrarySearch").value.trim();
+    const results = el("safeLibraryResults");
+    results.replaceChildren();
+
+    if (!term) {
+      results.textContent = "Enter a Book ID or title.";
+      return;
+    }
+
+    let query = client.from("library_books").select("*").limit(50);
+
+    if (/^[a-zA-Z0-9_-]+$/.test(term)) {
+      query = query.or(
+        "book_id.eq." + term +
+        ",title_odia.ilike.%" + term +
+        "%,title_english.ilike.%" + term + "%"
+      );
+    } else {
+      query = query.or(
+        "title_odia.ilike.%" + term +
+        "%,title_english.ilike.%" + term + "%"
+      );
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      results.textContent = error.message;
+      return;
+    }
+
+    if (!data.length) {
+      results.textContent = "No matching books found.";
+      return;
+    }
+
+    data.forEach(book => {
+      const button = makeElement(
+        "button",
+        book.book_id + " — " +
+        (book.title_odia || book.title_english || "Untitled")
+      );
+
+      button.type = "button";
+      button.style.display = "block";
+      button.style.width = "100%";
+      button.style.margin = "5px 0";
+      button.style.padding = "10px";
+      button.style.textAlign = "left";
+
+      button.addEventListener("click", () => showBookEditor(book));
+      results.appendChild(button);
+    });
+  }
+
+  function showBookEditor(book) {
+    selectedBook = book;
+
+    const area = el("safeLibraryEditArea");
+    area.replaceChildren();
+    area.appendChild(makeElement("h3", "Edit Book: " + book.book_id));
+
+    const fields = [
+      ["title_odia", "Odia Title"],
+      ["title_english", "English Title"],
+      ["author", "Author"],
+      ["publisher", "Publisher"],
+      ["edition", "Edition"],
+      ["edition_year_price", "Edition / Year / Price"],
+      ["main_category", "Main Category"],
+      ["subcategory", "Subcategory"],
+      ["price", "Price"],
+      ["quantity", "Quantity"],
+      ["condition", "Condition"],
+      ["cover_url", "Cover Image URL"],
+      ["pdf_url", "PDF URL"],
+      ["notes", "Notes"]
+    ];
+
+    fields.forEach(([key, label]) => {
+      addField(area, label, "safeEdit_" + key, book[key] ?? "");
+    });
+
+    const save = makeElement("button", "Save Correction");
+    save.type = "button";
+    area.appendChild(save);
+
+    const status = makeElement("p", "");
+    area.appendChild(status);
+
+    const historyButton = makeElement("button", "View This Book's History");
+    historyButton.type = "button";
+    area.appendChild(historyButton);
+
+    save.addEventListener("click", () => saveBookCorrection(status));
+    historyButton.addEventListener("click", () => loadBookHistory(book.book_id));
+  }
+
+  async function saveBookCorrection(status) {
+    if (!selectedBook || !await checkAdmin()) return;
+
+    const keys = [
+      "title_odia", "title_english", "author", "publisher",
+      "edition", "edition_year_price", "main_category",
+      "subcategory", "price", "quantity", "condition",
+      "cover_url", "pdf_url", "notes"
+    ];
+
+    const changes = {};
+
+    keys.forEach(key => {
+      const value = el("safeEdit_" + key).value.trim();
+
+      // Empty fields do not erase existing information.
+      if (value !== "") {
+        if (key === "price" || key === "quantity") {
+          const number = Number(value);
+          if (!Number.isFinite(number) || number < 0) {
+            throw new Error("Invalid " + key + " value.");
+          }
+          changes[key] = number;
+        } else {
+          changes[key] = value;
+        }
+      }
+    });
+
+    try {
+      const { error } = await client
+        .from("library_books")
+        .update(changes)
+        .eq("book_id", selectedBook.book_id);
+
+      if (error) throw error;
+
+      message(status, "Book correction saved successfully.");
+      await loadBookHistory(selectedBook.book_id);
+
+    } catch (error) {
+      message(status, "Save failed: " + error.message, true);
+    }
+  }
+
+  async function loadBookHistory(bookId) {
+    if (!await checkAdmin()) return;
+
+    const area = el("safeLibraryHistory");
+    area.replaceChildren();
+
+    const { data, error } = await client
+      .from("library_book_history")
+      .select("*")
+      .eq("book_id", bookId)
+      .order("changed_at", { ascending: false })
+      .limit(30);
+
+    if (error) {
+      area.textContent = error.message;
+      return;
+    }
+
+    if (!data || !data.length) {
+      area.textContent = "No history records found.";
+      return;
+    }
+
+    data.forEach(record => {
+      const item = document.createElement("div");
+      item.style.padding = "10px";
+      item.style.borderBottom = "1px solid #ddd";
+
+      const date = record.changed_at
+        ? new Date(record.changed_at).toLocaleString()
+        : "Date unavailable";
+
+      item.appendChild(makeElement("p", date + " — " + (record.action || "Change")));
+
+      const restore = makeElement("button", "Restore This Version");
+      restore.type = "button";
+      item.appendChild(restore);
+
+      restore.addEventListener("click", () => restoreBookVersion(record));
+
+      area.appendChild(item);
+    });
+  }
+
+  async function restoreBookVersion(record) {
+    if (!await checkAdmin()) return;
+
+    const oldData = record.old_data || record.old_record || record.book_data;
+
+    if (!oldData || !oldData.book_id) {
+      alert("This history record does not contain a restorable book version.");
+      return;
+    }
+
+    if (!confirm(
+      "Restore the previous version of " + oldData.book_id +
+      "? The current version will be recorded in history."
+    )) return;
+
+    const keys = [
+      "title_odia", "title_english", "author", "publisher",
+      "edition", "edition_year_price", "main_category",
+      "subcategory", "price", "quantity", "condition",
+      "cover_url", "pdf_url", "notes"
+    ];
+
+    const restored = {};
+    keys.forEach(key => {
+      restored[key] = oldData[key] ?? null;
+    });
+
+    const { error } = await client
+      .from("library_books")
+      .update(restored)
+      .eq("book_id", oldData.book_id);
+
+    if (error) {
+      alert("Restore failed: " + error.message);
+      return;
+    }
+
+    alert("Previous version restored successfully.");
+    await searchBooks();
+    await loadBookHistory(oldData.book_id);
+  }
+
+  async function loadImportHistory() {
+    if (!await checkAdmin()) return;
+
+    const area = el("safeLibraryImportHistory");
+    area.replaceChildren();
+
+    const { data, error } = await client
+      .from("library_import_history")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (error) {
+      area.textContent = error.message;
+      return;
+    }
+
+    if (!data || !data.length) {
+      area.textContent = "No import history found.";
+      return;
+    }
+
+    data.forEach(record => {
+      const line = makeElement(
+        "p",
+        (record.file_name || "Excel upload") +
+        " — " +
+        (record.created_at
+          ? new Date(record.created_at).toLocaleString()
+          : "Date unavailable")
+      );
+
+      area.appendChild(line);
+    });
+  }
+
+  // RESTORE EXISTING AUTHORISED SESSION
   checkAdmin();
 
 });
