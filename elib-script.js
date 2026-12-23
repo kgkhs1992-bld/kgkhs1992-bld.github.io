@@ -448,6 +448,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (error) throw error;
       if (!data || data.length === 0) return false;
+  
       // UPDATE LIVE CATEGORY BOOK COUNTS
       const categoryCounts = {};
 
@@ -458,11 +459,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let categoryName = raw;
 
-        if (raw.includes("biography")) {
-          categoryName = "Biography";
+        if (raw === "biography") {
+          categoryName = "Others";
+        } else if (raw.includes("biography / history")) {
+          categoryName = "History";
+        } else if (raw.includes("biography / literature")) {
+          categoryName = "Odia Literature";
+        } else if (raw.includes("biography / science")) {
+          categoryName = "Science";
+        } else if (raw.includes("biography / social studies")) {
+          categoryName = "Others";
         } else if (raw.includes("odiya") || raw.includes("odia")) {
           categoryName = "Odia Literature";
-        } else if (raw === "other" || raw.startsWith("other ")) {
+        } else if (raw === "reference books") {
+          categoryName = "Reference Books";
+        } else if (raw === "science") {
+          categoryName = "Science";
+        } else if (raw === "ଇତର" || raw === "ଅନ୍ୟ") {
           categoryName = "Others";
         }
 
@@ -486,7 +499,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         countElement.textContent = count + " Books";
       });
-      const biography = libraryData.find(
+AA      const biography = libraryData.find(
         item => item.name === "Biography"
       );
 
