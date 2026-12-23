@@ -760,8 +760,10 @@ categoryButtons.forEach(function (button) {
     heading.textContent = book.title;
     info.appendChild(heading);
 
+   
     const details = [
-      ["Author", book.author],
+  ["Book ID", book.bookId],
+  ["Author", book.author],
       ["Publisher", book.publisher],
       ["Edition", book.edition],
       ["Price", book.price],
