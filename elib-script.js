@@ -449,61 +449,57 @@ document.addEventListener("DOMContentLoaded", function () {
       if (error) throw error;
       if (!data || data.length === 0) return false;
   
-      // UPDATE LIVE CATEGORY BOOK COUNTS
-      const categoryCounts = {};
+  
+     // UPDATE LIVE CATEGORY BOOK COUNTS
+const categoryCounts = {};
 
-      data.forEach(function (row) {
-        const raw = String(row.main_category || "")
-          .trim()
-          .toLowerCase();
+data.forEach(function (row) {
+    const raw = String(row.main_category || "")
+        .trim()
+        .toLowerCase();
 
-        let categoryName = raw;
+    let categoryName = "Others";
 
-        if (raw === "biography") {
-          categoryName = "Others";
-        } else if (raw.includes("biography / history")) {
-          categoryName = "History";
-        } else if (raw.includes("biography / literature")) {
-          categoryName = "Odia Literature";
-        } else if (raw.includes("biography / science")) {
-          categoryName = "Science";
-        } else if (raw.includes("biography / social studies")) {
-          categoryName = "Others";
-        } else if (raw.includes("odiya") || raw.includes("odia")) {
-          categoryName = "Odia Literature";
-        } else if (raw === "reference books") {
-          categoryName = "Reference Books";
-        } else if (raw === "science") {
-          categoryName = "Science";
-     } else {
-  categoryName = "Others";
-}
-        }
+    if (raw === "biography") {
+        categoryName = "Others";
+    } else if (raw.includes("biography / history")) {
+        categoryName = "History";
+    } else if (raw.includes("biography / literature")) {
+        categoryName = "Odia Literature";
+    } else if (raw.includes("biography / science")) {
+        categoryName = "Science";
+    } else if (raw.includes("biography / social studies")) {
+        categoryName = "Others";
+    } else if (raw.includes("odia") || raw.includes("ଓଡ଼ିଆ")) {
+        categoryName = "Odia Literature";
+    } else if (raw === "reference books") {
+        categoryName = "Reference Books";
+    } else if (raw === "science") {
+        categoryName = "Science";
+    } else if (raw === "ଅନ୍ୟ" || raw === "ଅନ୍ୟାନ୍ୟ") {
+        categoryName = "Others";
+    }
 
-        categoryCounts[categoryName] =
-          (categoryCounts[categoryName] || 0) + 1;
-      });
+    categoryCounts[categoryName] =
+        (categoryCounts[categoryName] || 0) + 1;
+});
 
-      categoryButtons.forEach(function (button) {
-        const categoryName = button.dataset.category;
-        let countElement = button.querySelector(".category-count");
+categoryButtons.forEach(function (button) {
+    const categoryName = button.dataset.category;
+    let countElement = button.querySelector(".category-count");
 
-        if (!countElement) {
-          countElement = document.createElement("small");
-          countElement.className = "category-count";
-          button.appendChild(countElement);
-        }
+    if (!countElement) {
+        countElement = document.createElement("small");
+        countElement.className = "category-count";
+        button.appendChild(countElement);
+    }
 
-        const count = categoryName === "All Books"
-          ? data.length
-          : (categoryCounts[categoryName] || 0);
+    const count = categoryName === "All Books"
+        ? data.length
+        : (categoryCounts[categoryName] || 0);
 
-        countElement.textContent = count + " Books";
-      });
-AA      const biography = libraryData.find(
-        item => item.name === "Biography"
-      );
-
+    countElement.textContent = count + " Books";
+});
       const targetCategories = [
         "Odia Literature",
         "Reference Books",
