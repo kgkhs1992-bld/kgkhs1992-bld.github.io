@@ -475,8 +475,9 @@ document.addEventListener("DOMContentLoaded", function () {
           categoryName = "Reference Books";
         } else if (raw === "science") {
           categoryName = "Science";
-        } else if (raw === "ଇତର" || raw === "ଅନ୍ୟ") {
-          categoryName = "Others";
+     } else {
+  categoryName = "Others";
+}
         }
 
         categoryCounts[categoryName] =
