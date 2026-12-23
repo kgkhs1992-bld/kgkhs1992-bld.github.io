@@ -1505,7 +1505,12 @@ document.addEventListener("DOMContentLoaded", function () {
       "PDF Link",
       "Digital Link"
     ]));
-
+    const coverUrl = clean(getValue(row, [
+      "Cover Image URL",
+      "Cover URL",
+      "Book Cover URL",
+      "Cover Image Link"
+    ]));
     const pdfMatch = combined
       ? combined.match(/https?:\/\/[^\s]+/i)
       : null;
@@ -1556,7 +1561,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "Condition of Book",
         "Condition"
       ])),
-      pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
+     cover_url: coverUrl,
+pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
       notes: clean(getValue(row, [
         "Notes / Verification",
         "Notes",
@@ -1636,10 +1642,11 @@ document.addEventListener("DOMContentLoaded", function () {
       table.style.width = "100%";
       table.style.borderCollapse = "collapse";
 
-      const headings = [
-        "Book ID", "Odia Title", "English Title",
-        "Author", "Category", "Quantity", "PDF URL"
-      ];
+     const headings = [
+  "Book ID", "Odia Title", "English Title",
+  "Author", "Category", "Quantity",
+  "Cover Image URL", "PDF URL"
+];
 
       const header = document.createElement("tr");
 
@@ -1662,6 +1669,7 @@ document.addEventListener("DOMContentLoaded", function () {
           book.author,
           book.main_category,
           book.quantity,
+          book.cover_url,
           book.pdf_url
         ].forEach(value => {
           const td = makeElement("td", value === null ? "" : String(value));
