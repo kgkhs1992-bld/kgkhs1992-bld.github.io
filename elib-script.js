@@ -904,7 +904,11 @@ categoryButtons.forEach(function (button) {
 
         books.forEach(function (book) {
 
-          if (book.title.toLowerCase().includes(query)) {
+         if (
+  String(book.bookId || "").toLowerCase().includes(query) ||
+  book.title.toLowerCase().includes(query) ||
+  String(book.englishTitle || "").toLowerCase().includes(query)
+) {
             const card = makeSearchCard(
               book.title,
               subcategory,
