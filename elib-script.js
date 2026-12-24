@@ -530,7 +530,9 @@ const normalizedCategory = originalCategory
 
 let categoryName = originalCategory;
 
-if (normalizedCategory.startsWith("biography")) {
+if (normalizedCategory.includes("biographyhistory")) {
+  categoryName = "History";
+} else if (normalizedCategory.startsWith("biography")) {
   categoryName = "Biography";
 } else if (normalizedCategory.includes("odia")) {
   categoryName = "Odia Literature";
