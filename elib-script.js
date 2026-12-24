@@ -519,29 +519,56 @@ categoryButtons.forEach(function (button) {
       });
 
       data.forEach(row => {
-        const originalCategory = String(
-          row.main_category || ""
-        ).trim();
+      
+const originalCategory = String(
+  row.main_category || ""
+).trim();
 
-        const categoryName = originalCategory
-          .toLowerCase()
-          .startsWith("biography")
-          ? "Biography"
-          : originalCategory;
+const normalizedCategory = originalCategory
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g, "");
 
-        let category = libraryData.find(
-          item => item.name === categoryName
-        );
+let categoryName = originalCategory;
 
-        if (!category && biography &&
-            categoryName.toLowerCase().startsWith("biography")) {
-          category = biography;
-        }
+if (normalizedCategory.startsWith("biography")) {
+  categoryName = "Biography";
+} else if (normalizedCategory.includes("odia")) {
+  categoryName = "Odia Literature";
+} else if (normalizedCategory.includes("reference")) {
+  categoryName = "Reference Books";
+} else if (normalizedCategory.includes("science")) {
+  categoryName = "Science";
+} else if (normalizedCategory.includes("history")) {
+  categoryName = "History";
+} else if (normalizedCategory.includes("geography")) {
+  categoryName = "Geography";
+} else if (normalizedCategory.includes("generalknowledge")) {
+  categoryName = "General Knowledge";
+} else if (normalizedCategory.includes("english")) {
+  categoryName = "English Literature";
+} else if (normalizedCategory.includes("mathematics")) {
+  categoryName = "Mathematics";
+} else if (normalizedCategory.includes("children")) {
+  categoryName = "Children's Books";
+} else if (normalizedCategory.includes("other") ||
+           normalizedCategory.includes("ଅନ୍ୟ")) {
+  categoryName = "Others & References";
+}
 
-        if (!category) return;
+const category = libraryData.find(item =>
+  item.name.toLowerCase().replace(/[^a-z0-9]/g, "") ===
+  categoryName.toLowerCase().replace(/[^a-z0-9]/g, "")
+);
 
-        const subcategory =
-          row.subcategory || "Unclassified";
+if (!category) {
+  console.warn("Unmapped library category:", originalCategory,
+    "Book ID:", row.book_id);
+  return;
+}
+
+const subcategory =
+  String(row.subcategory || "Unclassified").trim();
+
 
         if (!category.books[subcategory]) {
           category.books[subcategory] = [];
