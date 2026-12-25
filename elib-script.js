@@ -474,9 +474,11 @@ data.forEach(function (row) {
         categoryName = "Odia Literature";
     } else if (raw === "reference books") {
         categoryName = "Reference Books";
-    } else if (raw === "science") {
-        categoryName = "Science";
-    } else if (raw === "ଅନ୍ୟ" || raw === "ଅନ୍ୟାନ୍ୟ") {
+   } else if (raw === "science") {
+    categoryName = "Science";
+} else if (raw.includes("children")) {
+    categoryName = "Children's Books";
+} else if (raw === "ଅନ୍ୟ" || raw === "ଅନ୍ୟାନ୍ୟ") {
         categoryName = "Others";
     }
 
