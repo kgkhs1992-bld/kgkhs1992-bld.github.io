@@ -445,7 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .from("library_books")
         .select("*")
         .order("book_id", { ascending: true });
-
+      
       if (error) throw error;
       if (!data || data.length === 0) return false;
   
