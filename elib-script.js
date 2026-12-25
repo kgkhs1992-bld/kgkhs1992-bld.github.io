@@ -558,8 +558,7 @@ if (
   categoryName = "History";
 
 } else if (normalizedCategory.includes("biographyliterature")) {
-  categoryName = "Odia Literature";
-
+categoryName = "Biography";
 } else if (normalizedCategory.includes("biographyscience")) {
   categoryName = "Science";
 
