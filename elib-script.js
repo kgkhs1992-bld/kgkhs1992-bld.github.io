@@ -502,12 +502,13 @@ categoryButtons.forEach(function (button) {
 
     countElement.textContent = count + " Books";
 });
-      const targetCategories = [
-        "Odia Literature",
-        "Reference Books",
-        "Science",
-        "Biography"
-      ];
+    const targetCategories = [
+  "Odia Literature",
+  "Reference Books",
+  "Science",
+  "Biography",
+  "Others & References"
+];
 
       targetCategories.forEach(name => {
         const category = libraryData.find(
