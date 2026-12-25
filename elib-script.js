@@ -507,7 +507,7 @@ categoryButtons.forEach(function (button) {
   "Reference Books",
   "Science",
   "Biography",
-  "Others & References"
+ 
 ];
 
       targetCategories.forEach(name => {
