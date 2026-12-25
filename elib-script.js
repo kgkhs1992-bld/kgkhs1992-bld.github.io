@@ -685,7 +685,8 @@ const subcategory =
         <div class="book-info">
           <span class="book-category">${categoryName}</span>
           <h3>${subcategory}</h3>
-          <p>Tap to explore books in this section.</p>
+         <p>${(category.books[subcategory] || []).length} Books</p>
+<p>Tap to explore books in this section.</p>
         </div>
       `;
 
