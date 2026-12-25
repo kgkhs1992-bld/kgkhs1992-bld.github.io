@@ -449,43 +449,54 @@ document.addEventListener("DOMContentLoaded", function () {
       if (error) throw error;
       if (!data || data.length === 0) return false;
   
-  
-     // UPDATE LIVE CATEGORY BOOK COUNTS
+  // UPDATE LIVE CATEGORY BOOK COUNTS
 const categoryCounts = {};
 
 data.forEach(function (row) {
-    const raw = String(row.main_category || "")
-        .trim()
-        .toLowerCase();
+    const raw = String(row.main_category || "").trim();
+    const lower = raw.toLowerCase();
+    let categoryName = "Others & References";
 
-    let categoryName = "Others";
-
-    if (raw === "biography") {
-        categoryName = "Others";
-    } else if (raw.includes("biography / history")) {
+    if (
+        raw === "ପ୍ରବନ୍ଧ" ||
+        raw === "ଅନ୍ୟ" ||
+        raw === "ଅନ୍ୟାନ୍ୟ" ||
+        lower === "biography" ||
+        lower === "biography / social studies"
+    ) {
+        categoryName = "Others & References";
+    } else if (lower.includes("biography / history")) {
         categoryName = "History";
-    } else if (raw.includes("biography / literature")) {
+    } else if (
+        lower.includes("biography / literature") ||
+        lower.includes("odia") ||
+        raw.includes("ଓଡ଼ିଆ")
+    ) {
         categoryName = "Odia Literature";
-    } else if (raw.includes("biography / science")) {
+    } else if (
+        lower.includes("biography / science") ||
+        lower === "science"
+    ) {
         categoryName = "Science";
-    } else if (raw.includes("biography / social studies")) {
-        categoryName = "Others";
-    } else if (raw.includes("odia") || raw.includes("ଓଡ଼ିଆ")) {
-        categoryName = "Odia Literature";
-    } else if (raw === "reference books") {
+    } else if (lower === "reference books") {
         categoryName = "Reference Books";
-   } else if (raw === "science") {
-    categoryName = "Science";
-} else if (raw.includes("children")) {
-    categoryName = "Children's Books";
-} else if (raw === "ଅନ୍ୟ" || raw === "ଅନ୍ୟାନ୍ୟ") {
-        categoryName = "Others";
+    } else if (lower.includes("children")) {
+        categoryName = "Children's Books";
+    } else if (lower.includes("english")) {
+        categoryName = "English Literature";
+    } else if (lower.includes("mathematics")) {
+        categoryName = "Mathematics";
+    } else if (lower.includes("geography")) {
+        categoryName = "Geography";
+    } else if (lower.includes("history")) {
+        categoryName = "History";
+    } else if (lower.includes("general knowledge")) {
+        categoryName = "General Knowledge";
     }
 
     categoryCounts[categoryName] =
         (categoryCounts[categoryName] || 0) + 1;
 });
-
 categoryButtons.forEach(function (button) {
     const categoryName = button.dataset.category;
     let countElement = button.querySelector(".category-count");
@@ -502,12 +513,12 @@ categoryButtons.forEach(function (button) {
 
     countElement.textContent = count + " Books";
 });
-    const targetCategories = [
-  "Odia Literature",
-  "Reference Books",
-  "Science",
-  "Biography",
- 
+const targetCategories = [
+    "Odia Literature",
+    "Reference Books",
+    "Science",
+    "Biography",
+    "Others & References"
 ];
 
       targetCategories.forEach(name => {
