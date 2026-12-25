@@ -533,33 +533,55 @@ const normalizedCategory = originalCategory
 
 let categoryName = originalCategory;
 
-if (normalizedCategory.includes("biographyhistory")) {
+// Categories belonging to Others & References
+if (
+  originalCategory === "ପ୍ରବନ୍ଧ" ||
+  originalCategory === "ଅନ୍ୟ" ||
+  originalCategory === "ଅନ୍ୟାନ୍ୟ" ||
+  normalizedCategory === "biography" ||
+  normalizedCategory.includes("biographysocialstudies")
+) {
+  categoryName = "Others & References";
+
+} else if (normalizedCategory.includes("biographyhistory")) {
   categoryName = "History";
-} else if (normalizedCategory.startsWith("biography")) {
-  categoryName = "Biography";
+
+} else if (normalizedCategory.includes("biographyliterature")) {
+  categoryName = "Odia Literature";
+
+} else if (normalizedCategory.includes("biographyscience")) {
+  categoryName = "Science";
+
 } else if (normalizedCategory.includes("odia")) {
   categoryName = "Odia Literature";
+
 } else if (normalizedCategory.includes("reference")) {
   categoryName = "Reference Books";
+
 } else if (normalizedCategory.includes("science")) {
   categoryName = "Science";
+
 } else if (normalizedCategory.includes("history")) {
   categoryName = "History";
+
 } else if (normalizedCategory.includes("geography")) {
   categoryName = "Geography";
+
 } else if (normalizedCategory.includes("generalknowledge")) {
   categoryName = "General Knowledge";
+
 } else if (normalizedCategory.includes("english")) {
   categoryName = "English Literature";
+
 } else if (normalizedCategory.includes("mathematics")) {
   categoryName = "Mathematics";
+
 } else if (normalizedCategory.includes("children")) {
   categoryName = "Children's Books";
-} else if (normalizedCategory.includes("other") ||
-           normalizedCategory.includes("ଅନ୍ୟ")) {
+
+} else if (normalizedCategory.includes("other")) {
   categoryName = "Others & References";
 }
-
 const category = libraryData.find(item =>
   item.name.toLowerCase().replace(/[^a-z0-9]/g, "") ===
   categoryName.toLowerCase().replace(/[^a-z0-9]/g, "")
