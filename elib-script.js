@@ -418,7 +418,9 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Biography",
       icon: "👤",
       cover: "history-cover",
-      subcategories: [],
+    subcategories: [
+    "Translated biographical stories"
+],
       books: {}
     }
   ];
