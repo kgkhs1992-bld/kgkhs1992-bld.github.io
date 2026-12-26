@@ -520,7 +520,8 @@ const targetCategories = [
     "Reference Books",
     "Science",
     "Biography",
-    "Others & References"
+    "Others & References",
+    "General Knowledge"
 ];
 
       targetCategories.forEach(name => {
