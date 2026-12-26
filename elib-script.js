@@ -450,16 +450,29 @@ document.addEventListener("DOMContentLoaded", function () {
       
       if (error) throw error;
       if (!data || data.length === 0) return false;
-  
+  // REMOVE DUPLICATE BOOK IDs FROM WEBSITE DISPLAY
+const uniqueData = [];
+const seenBookIds = new Set();
+
+data.forEach(function (row) {
+  const id = String(row.book_id || "").trim().toUpperCase();
+
+  if (id && seenBookIds.has(id)) return;
+
+  if (id) seenBookIds.add(id);
+  uniqueData.push(row);
+});
   // UPDATE LIVE CATEGORY BOOK COUNTS
 const categoryCounts = {};
 
-data.forEach(function (row) {
+uniqueData.forEach(function (row) {
     const raw = String(row.main_category || "").trim();
     const lower = raw.toLowerCase();
     let categoryName = "Others & References";
-
-    if (
+if (String(row.book_id || "").trim().toUpperCase() === "KGKHS-LIB-0199") {
+  categoryName = "Mathematics";
+}
+    else if (
         raw === "ପ୍ରବନ୍ଧ" ||
         raw === "ଅନ୍ୟ" ||
         raw === "ଅନ୍ୟାନ୍ୟ" ||
@@ -510,7 +523,7 @@ categoryButtons.forEach(function (button) {
     }
 
     const count = categoryName === "All Books"
-        ? data.length
+        ? uniqueData.length
         : (categoryCounts[categoryName] || 0);
 
     countElement.textContent = count + " Books";
@@ -521,7 +534,8 @@ const targetCategories = [
     "Science",
     "Biography",
     "Others & References",
-    "General Knowledge"
+    "General Knowledge",
+  "Mathematics"
 ];
 
       targetCategories.forEach(name => {
@@ -535,7 +549,7 @@ const targetCategories = [
         }
       });
 
-      data.forEach(row => {
+      uniqueData.forEach(row => {
       
 const originalCategory = String(
   row.main_category || ""
@@ -547,8 +561,12 @@ const normalizedCategory = originalCategory
 
 let categoryName = originalCategory;
 
+if (String(row.book_id || "").trim().toUpperCase() === "KGKHS-LIB-0199") {
+  categoryName = "Mathematics";
+}
+
 // Categories belonging to Others & References
-if (
+else if (
   originalCategory === "ପ୍ରବନ୍ଧ" ||
   originalCategory === "ଅନ୍ୟ" ||
   originalCategory === "ଅନ୍ୟାନ୍ୟ" ||
@@ -607,7 +625,9 @@ if (!category) {
 }
 
 const subcategory =
-  String(row.subcategory || "Unclassified").trim();
+  String(row.book_id || "").trim().toUpperCase() === "KGKHS-LIB-0199"
+    ? "Statistics"
+    : String(row.subcategory || "Unclassified").trim();
 
 
         if (!category.books[subcategory]) {
