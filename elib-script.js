@@ -393,7 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
           
       name: "Magazine",
-      icon: "📰",
+      icon:  "📘",
       cover: "history-cover",
       subcategories: [
         "School Magazine",
