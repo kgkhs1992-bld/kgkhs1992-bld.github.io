@@ -391,6 +391,20 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     },
     {
+          
+      name: "Magazine",
+      icon: "📰",
+      cover: "history-cover",
+      subcategories: [
+        "School Magazine",
+        "Literary Magazine",
+        "Monthly Magazine",
+        "OSSTA Magazine",
+        "Science Magazine"
+      ],
+      books: {}
+    },
+       {
       name: "Children's Books",
       icon: "🧒",
       cover: "odia-cover",
