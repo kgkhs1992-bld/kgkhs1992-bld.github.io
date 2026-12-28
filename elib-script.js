@@ -458,9 +458,10 @@ document.addEventListener("DOMContentLoaded", function () {
       );
 
       const { data, error } = await publicClient
-        .from("library_books")
-        .select("*")
-        .order("book_id", { ascending: true });
+  .from("library_books")
+  .select("*")
+  .eq("is_deleted", false)
+  .order("book_id", { ascending: true });
       
       if (error) throw error;
       if (!data || data.length === 0) return false;
@@ -1925,11 +1926,19 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
     const importHistory = document.createElement("div");
     importHistory.id = "safeLibraryImportHistory";
     area.appendChild(importHistory);
+        const recycleBinButton = makeElement("button", "View Recycle Bin");
+    recycleBinButton.type = "button";
+    area.appendChild(recycleBinButton);
+
+    const recycleBinArea = document.createElement("div");
+    recycleBinArea.id = "safeLibraryRecycleBin";
+    area.appendChild(recycleBinArea);
 
     workspace.appendChild(area);
 
     searchButton.addEventListener("click", searchBooks);
     historyButton.addEventListener("click", loadImportHistory);
+    recycleBinButton.addEventListener("click", loadRecycleBin);
 
     search.addEventListener("keydown", event => {
       if (event.key === "Enter") searchBooks();
@@ -1948,8 +1957,11 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
       return;
     }
 
-    let query = client.from("library_books").select("*").limit(50);
-
+    let query = client
+  .from("library_books")
+  .select("*")
+  .eq("is_deleted", false)
+  .limit(50);
     if (/^[a-zA-Z0-9_-]+$/.test(term)) {
       query = query.or(
         "book_id.eq." + term +
@@ -2025,7 +2037,15 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
     const save = makeElement("button", "Save Correction");
     save.type = "button";
     area.appendChild(save);
-
+    const deleteButton = makeElement("button", "Move to Recycle Bin");
+    deleteButton.type = "button";
+    deleteButton.style.background = "#b42318";
+    deleteButton.style.color = "#ffffff";
+    deleteButton.style.padding = "10px";
+    deleteButton.style.margin = "8px";
+    deleteButton.style.border = "none";
+    deleteButton.style.borderRadius = "6px";
+    area.appendChild(deleteButton);
     const status = makeElement("p", "");
     area.appendChild(status);
 
@@ -2034,8 +2054,126 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
     area.appendChild(historyButton);
 
     save.addEventListener("click", () => saveBookCorrection(status));
+    deleteButton.addEventListener("click", () => moveBookToRecycleBin(status));
     historyButton.addEventListener("click", () => loadBookHistory(book.book_id));
   }
+    async function moveBookToRecycleBin(status) {
+    if (!selectedBook || !await checkAdmin()) return;
+
+    const book = selectedBook;
+
+    if (!confirm(
+      "Move " + book.book_id +
+      " to the Recycle Bin? You can restore it later."
+    )) return;
+
+    try {
+      const { data: userData, error: userError } =
+        await client.auth.getUser();
+
+      if (userError || !userData.user) {
+        throw new Error("Admin session not available.");
+      }
+
+      const { data, error } = await client
+        .from("library_books")
+        .update({
+          is_deleted: true,
+          deleted_at: new Date().toISOString(),
+          deleted_by: userData.user.id
+        })
+        .eq("book_id", book.book_id)
+        .eq("is_deleted", false)
+        .select("book_id");
+
+      if (error) throw error;
+
+      if (!data || !data.length) {
+        throw new Error("Book was not moved. Check database permissions.");
+      }
+
+      selectedBook = null;
+      el("safeLibraryEditArea").replaceChildren();
+
+      message(status, "Book moved to Recycle Bin successfully.");
+      await searchBooks();
+
+    } catch (error) {
+      message(status, "Move failed: " + error.message, true);
+    }
+    }
+    async function loadRecycleBin() {
+    if (!await checkAdmin()) return;
+
+    const area = el("safeLibraryRecycleBin");
+    area.replaceChildren();
+    area.appendChild(makeElement("h3", "Recycle Bin"));
+
+    const { data, error } = await client
+      .from("library_books")
+      .select("*")
+      .eq("is_deleted", true)
+      .order("deleted_at", { ascending: false });
+
+    if (error) {
+      area.textContent = "Unable to load Recycle Bin: " + error.message;
+      return;
+    }
+
+    if (!data || !data.length) {
+      area.appendChild(makeElement("p", "Recycle Bin is empty."));
+      return;
+    }
+
+    data.forEach(book => {
+      const item = document.createElement("div");
+      item.style.padding = "10px";
+      item.style.border = "1px solid #ccc";
+      item.style.margin = "8px 0";
+
+      item.appendChild(makeElement(
+        "p",
+        book.book_id + " — " +
+        (book.title_odia || book.title_english || "Untitled")
+      ));
+
+      const restoreButton = makeElement("button", "Restore Book");
+      restoreButton.type = "button";
+
+      restoreButton.addEventListener("click", async () => {
+        if (!await checkAdmin()) return;
+
+        if (!confirm("Restore " + book.book_id + " to the library?")) return;
+
+        const { data: restored, error: restoreError } = await client
+          .from("library_books")
+          .update({
+            is_deleted: false,
+            deleted_at: null,
+            deleted_by: null
+          })
+          .eq("book_id", book.book_id)
+          .eq("is_deleted", true)
+          .select("book_id");
+
+        if (restoreError) {
+          alert("Restore failed: " + restoreError.message);
+          return;
+        }
+
+        if (!restored || !restored.length) {
+          alert("Book was not restored. Check database permissions.");
+          return;
+        }
+
+        alert("Book restored successfully: " + book.book_id);
+        await loadRecycleBin();
+      });
+
+      item.appendChild(restoreButton);
+      area.appendChild(item);
+    });
+    }
 
   async function saveBookCorrection(status) {
     if (!selectedBook || !await checkAdmin()) return;
