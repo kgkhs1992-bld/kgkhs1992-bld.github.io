@@ -509,6 +509,8 @@ if (String(row.book_id || "").trim().toUpperCase() === "KGKHS-LIB-0199") {
         categoryName = "Science";
     } else if (lower === "reference books") {
         categoryName = "Reference Books";
+          } else if (lower.includes("magazine")) {
+        categoryName = "Magazine";
     } else if (lower.includes("children")) {
         categoryName = "Children's Books";
     } else if (lower.includes("english")) {
@@ -617,7 +619,8 @@ categoryName = "Biography";
 
 } else if (normalizedCategory.includes("english")) {
   categoryName = "English Literature";
-
+} else if (normalizedCategory.includes("magazine")) {
+  categoryName = "Magazine";
 } else if (normalizedCategory.includes("mathematics")) {
   categoryName = "Mathematics";
 
