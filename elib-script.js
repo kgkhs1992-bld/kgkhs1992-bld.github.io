@@ -1736,11 +1736,21 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
       table.style.width = "100%";
       table.style.borderCollapse = "collapse";
 
-     const headings = [
-  "Book ID", "Odia Title", "English Title",
-  "Author", "Category", "Quantity",
-  "Cover Image URL", "PDF URL"
-];
+           const headings = [
+        "Book ID",
+        "Odia Title",
+        "English Title",
+        "Author",
+        "Publisher",
+        "Edition / Year / Price",
+        "Main Category",
+        "Subcategory",
+        "Price",
+        "Quantity",
+        "Condition",
+        "Cover Image URL",
+        "PDF URL"
+      ];
 
       const header = document.createElement("tr");
 
@@ -1761,8 +1771,13 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
           book.title_odia,
           book.title_english,
           book.author,
+          book.publisher,
+          book.edition,
           book.main_category,
+          book.subcategory,
+          book.price === null ? "" : "₹" + book.price,
           book.quantity,
+          book.condition,
           book.cover_url,
           book.pdf_url
         ].forEach(value => {
