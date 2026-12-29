@@ -2231,6 +2231,7 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
       if (error) throw error;
 
       message(status, "Book correction saved successfully.");
+      await loadSupabaseLibrary();
       await loadBookHistory(selectedBook.book_id);
 
     } catch (error) {
