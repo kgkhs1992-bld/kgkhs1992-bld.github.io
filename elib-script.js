@@ -552,7 +552,8 @@ const targetCategories = [
     "Biography",
     "Others & References",
     "General Knowledge",
-  "Mathematics"
+    "Mathematics",
+    "Magazine"
 ];
 
       targetCategories.forEach(name => {
@@ -642,18 +643,31 @@ if (!category) {
   return;
 }
 
-const subcategory =
-  String(row.book_id || "").trim().toUpperCase() === "KGKHS-LIB-0199"
-    ? "Statistics"
-    : String(row.subcategory || "Unclassified").trim();
+const rawSubcategory =
+  String(row.subcategory || "Unclassified")
+    .normalize("NFKC")
+    .replace(/\s+/g, " ")
+    .trim();
 
+const subcategoryKey = rawSubcategory.toLowerCase();
 
-        if (!category.books[subcategory]) {
+const existingSubcategory = category.subcategories.find(item =>
+  String(item)
+    .normalize("NFKC")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase() === subcategoryKey
+);
+
+const subcategory = existingSubcategory || rawSubcategory;
+
+if (!category.books[subcategory]) {
   category.books[subcategory] = [];
 
-  if (!category.subcategories.includes(subcategory)) {
+  if (!existingSubcategory) {
     category.subcategories.push(subcategory);
   }
+}
 }
 
         category.books[subcategory].push({
@@ -752,7 +766,8 @@ const subcategory =
     backButton.hidden = false;
     bookGrid.innerHTML = "";
 
-    category.subcategories.forEach(function (subcategory) {
+    const uniqueSubcategories = [...new Set(category.subcategories)];
+uniqueSubcategories.forEach(function (subcategory) {
 
       const card = document.createElement("article");
       card.className = "book-card browser-card";
