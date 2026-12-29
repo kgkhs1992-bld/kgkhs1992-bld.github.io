@@ -553,7 +553,7 @@ const targetCategories = [
     "Others & References",
     "General Knowledge",
     "Mathematics",
-    
+    "Magazine"
 ];
 
       targetCategories.forEach(name => {
