@@ -668,7 +668,7 @@ if (!category.books[subcategory]) {
     category.subcategories.push(subcategory);
   }
 }
-}
+
 
         category.books[subcategory].push({
           bookId: row.book_id,
