@@ -649,9 +649,12 @@ const subcategory =
 
 
         if (!category.books[subcategory]) {
-          category.books[subcategory] = [];
-          category.subcategories.push(subcategory);
-        }
+  category.books[subcategory] = [];
+
+  if (!category.subcategories.includes(subcategory)) {
+    category.subcategories.push(subcategory);
+  }
+}
 
         category.books[subcategory].push({
           bookId: row.book_id,
