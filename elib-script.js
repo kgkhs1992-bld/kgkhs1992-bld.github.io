@@ -699,7 +699,7 @@ if (!category.books[subcategory]) {
       return false;
     }
   }
-
+  window.loadSupabaseLibrary = loadSupabaseLibrary;
   function showHome() {
 
     currentLevel = "home";
@@ -2231,7 +2231,7 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
       if (error) throw error;
 
       message(status, "Book correction saved successfully.");
-      await loadSupabaseLibrary();
+      await window.loadSupabaseLibrary();
       await loadBookHistory(selectedBook.book_id);
 
     } catch (error) {
