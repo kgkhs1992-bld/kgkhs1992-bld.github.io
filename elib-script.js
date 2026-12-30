@@ -766,7 +766,11 @@ if (!category.books[subcategory]) {
     backButton.hidden = false;
     bookGrid.innerHTML = "";
 
-    const uniqueSubcategories = [...new Set(category.subcategories)];
+    const uniqueSubcategories = [...new Set(category.subcategories)]
+  .sort((a, b) => a.localeCompare(b, undefined, {
+    sensitivity: "base",
+    numeric: true
+  }));
 uniqueSubcategories.forEach(function (subcategory) {
 
       const card = document.createElement("article");
