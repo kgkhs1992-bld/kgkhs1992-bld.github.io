@@ -562,9 +562,14 @@ const targetCategories = [
         );
 
         if (category) {
-          category.subcategories = [];
-          category.books = {};
+  if (name === "Geography") {
+    category.books = {};
+  } else {
+    category.subcategories = [];
+    category.books = {};
+  }
         }
+        
       });
 
       uniqueData.forEach(row => {
