@@ -687,7 +687,8 @@ if (!category.books[subcategory]) {
           condition: row.condition || "",
           notes: row.notes || "",
           pdf: row.pdf_url || "",
-          cover: row.cover_url || ""
+cover: row.cover_url || "",
+ebookAvailable: row.ebook_available === true
         });
       });
 
