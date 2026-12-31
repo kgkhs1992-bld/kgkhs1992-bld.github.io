@@ -1666,7 +1666,8 @@ const ebookRaw = clean(getValue(row, [
     "E-book",
     "Ebook",
     "E-Book",
-    "E-book Available"
+    "E-book Available",
+    "E-book Available (Yes/No)"
 ]));
 
 const ebookAvailable = /^yes$/i.test(ebookRaw)
