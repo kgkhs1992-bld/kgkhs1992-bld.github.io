@@ -1805,6 +1805,7 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
         "Subcategory",
         "Price",
         "Quantity",
+        "E-book Available",
         "Condition",
         "Cover Image URL",
         "PDF URL"
@@ -1835,6 +1836,8 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
           book.subcategory,
           book.price === null ? "" : "₹" + book.price,
           book.quantity,
+          book.ebook_available === true ? "Yes" :
+          book.ebook_available === false ? "No" : ""
           book.condition,
           book.cover_url,
           book.pdf_url
