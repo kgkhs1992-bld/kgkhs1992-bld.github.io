@@ -1661,7 +1661,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const quantity = quantityRaw === null
       ? null
       : Number(quantityRaw);
+const ebookRaw = clean(getValue(row, [
+    "E-book",
+    "Ebook",
+    "E-Book",
+    "E-book Available"
+]));
 
+const ebookAvailable = /^yes$/i.test(ebookRaw)
+    ? true
+    : /^no$/i.test(ebookRaw)
+    ? false
+    : null;
     return {
       book_id: clean(getValue(row, ["Book ID", "Book_ID", "ID"])),
       title_odia: clean(getValue(row, [
@@ -1695,6 +1706,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ? Number(priceMatch[1].replace(/,/g, ""))
         : null,
       quantity,
+      ebook_available: ebookAvailable,
       condition: clean(getValue(row, [
         "CONDITION OF THE BOOK",
         "Condition of Book",
