@@ -2056,26 +2056,31 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
     area.replaceChildren();
     area.appendChild(makeElement("h3", "Edit Book: " + book.book_id));
 
-    const fields = [
-      ["title_odia", "Odia Title"],
-      ["title_english", "English Title"],
-      ["author", "Author"],
-      ["publisher", "Publisher"],
-      ["edition", "Edition"],
-      ["edition_year_price", "Edition / Year / Price"],
-      ["main_category", "Main Category"],
-      ["subcategory", "Subcategory"],
-      ["price", "Price"],
-      ["quantity", "Quantity"],
-      ["condition", "Condition"],
-      ["cover_url", "Cover Image URL"],
-      ["pdf_url", "PDF URL"],
-      ["notes", "Notes"]
-    ];
+     const fields = [
+  ["title_odia", "Odia Title"],
+  ["title_english", "English Title"],
+  ["author", "Author"],
+  ["publisher", "Publisher"],
+  ["edition", "Edition"],
+  ["edition_year_price", "Edition / Year / Price"],
+  ["main_category", "Main Category"],
+  ["subcategory", "Subcategory"],
+  ["price", "Price"],
+  ["quantity", "Quantity"],
+  ["ebook_available", "E-book Available (Yes/No)"],
+  ["condition", "Condition"],
+  ["cover_url", "Cover Image URL"],
+  ["pdf_url", "PDF URL"],
+  ["notes", "Notes"]
+];
 
     fields.forEach(([key, label]) => {
-      addField(area, label, "safeEdit_" + key, book[key] ?? "");
-    });
+  const value = key === "ebook_available"
+    ? (book[key] === true ? "Yes" : book[key] === false ? "No" : "")
+    : (book[key] ?? "");
+
+  addField(area, label, "safeEdit_" + key, value);
+});
 
     const save = makeElement("button", "Save Correction");
     save.type = "button";
@@ -2222,30 +2227,37 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
     if (!selectedBook || !await checkAdmin()) return;
 
     const keys = [
-      "title_odia", "title_english", "author", "publisher",
-      "edition", "edition_year_price", "main_category",
-      "subcategory", "price", "quantity", "condition",
-      "cover_url", "pdf_url", "notes"
-    ];
+  "title_odia", "title_english", "author", "publisher",
+  "edition", "edition_year_price", "main_category",
+  "subcategory", "price", "quantity", "ebook_available",
+  "condition", "cover_url", "pdf_url", "notes"
+];
 
-    const changes = {};
+const changes = {};
 
-    keys.forEach(key => {
-      const value = el("safeEdit_" + key).value.trim();
+keys.forEach(key => {
+  const value = el("safeEdit_" + key).value.trim();
 
-      // Empty fields do not erase existing information.
-      if (value !== "") {
-        if (key === "price" || key === "quantity") {
-          const number = Number(value);
-          if (!Number.isFinite(number) || number < 0) {
-            throw new Error("Invalid " + key + " value.");
-          }
-          changes[key] = number;
-        } else {
-          changes[key] = value;
-        }
+  if (value !== "") {
+    if (key === "ebook_available") {
+      if (/^yes$/i.test(value)) {
+        changes[key] = true;
+      } else if (/^no$/i.test(value)) {
+        changes[key] = false;
+      } else {
+        throw new Error("E-book Available must be Yes or No.");
       }
-    });
+    } else if (key === "price" || key === "quantity") {
+      const number = Number(value);
+      if (!Number.isFinite(number) || number < 0) {
+        throw new Error("Invalid " + key + " value.");
+      }
+      changes[key] = number;
+    } else {
+      changes[key] = value;
+    }
+  }
+});
 
     try {
       const { error } = await client
