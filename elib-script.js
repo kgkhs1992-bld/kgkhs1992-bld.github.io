@@ -1837,7 +1837,7 @@ pdf_url: explicitPdf || (pdfMatch ? pdfMatch[0] : null),
           book.price === null ? "" : "₹" + book.price,
           book.quantity,
           book.ebook_available === true ? "Yes" :
-          book.ebook_available === false ? "No" : ""
+          book.ebook_available === false ? "No" : "",
           book.condition,
           book.cover_url,
           book.pdf_url
